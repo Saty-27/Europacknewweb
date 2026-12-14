@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: service.seo?.metaTitle || `${service.title} | Europack`,
     description: service.seo?.metaDescription || `Expert industrial packaging services for ${service.title}. Export-ready solutions.`,
-    keywords: service.seo?.keywords?.join(', ') || 'industrial packaging, wooden pallets, europack'
   };
 }
 

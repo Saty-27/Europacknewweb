@@ -195,7 +195,7 @@ export const palletBlogs3 = {
       link('View Export Packaging Services', '/services'),
     ],
     {
-      metaTitle: 'Why Wooden Pallets Are Essential for Export Packaging (2025)',
+      metaTitle: 'Why Wooden Pallets Are Essential for Export Packaging',
       metaDescription: 'Discover why 90% of global exports use wooden pallets. Cost advantages, strength, compliance, and sustainability compared to plastic and metal alternatives. Expert guide.',
       keywords: ['export pallets india', 'wooden pallets for export', 'export packaging mumbai', 'ISPM-15 export pallets', 'best export pallet material', 'shipping pallets india'],
       faqs: [

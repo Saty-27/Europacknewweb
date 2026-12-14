@@ -12,6 +12,7 @@ import {
 import type { Category, PalletSpec, SubCategory } from '../../../../constants/productsData';
 import SpecTable from '@/components/products/SpecTable';
 import ProductJsonLd from '@/components/products/ProductJsonLd';
+import SmartImage from '@/components/shared/SmartImage';
 import type { GeneratedProductContent } from '../../../../lib/productContentGenerator';
 import { useModal } from '../../../../context/ModalContext';
 import Counter from '../../../../components/common/Counter';
@@ -257,7 +258,13 @@ export default function ProductSubDetailClient({
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
             {/* Main image */}
             <div className="aspect-[4/3] rounded-[32px] overflow-hidden bg-slate-50 border border-slate-100 relative group">
-              <img src={activeImage} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <SmartImage
+                src={activeImage}
+                alt={product.name}
+                priority
+                sizes="(max-width: 1024px) 100vw, 44vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
               <div className="absolute top-5 left-5 bg-[#FF6600] text-white px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest">
                 {category.title}
@@ -694,7 +701,12 @@ export default function ProductSubDetailClient({
                 >
                   <Link href={getCatalogProductPath(category.id, p.id)} className="group block no-underline bg-white border border-slate-100 rounded-2xl overflow-hidden hover:shadow-xl hover:border-orange-100 transition-all">
                     <div className="aspect-[16/9] bg-slate-50 relative overflow-hidden">
-                      <img src={getImageUrl(p.img)} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <SmartImage
+                        src={getImageUrl(p.img)}
+                        alt={p.name}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
                     </div>
                     <div className="p-5">
                       <span className="text-[9px] font-black text-[#FF6600] uppercase tracking-widest block mb-1">{p.subTitle}</span>

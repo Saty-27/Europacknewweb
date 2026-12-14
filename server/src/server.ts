@@ -6,6 +6,9 @@ import compression from 'compression';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
 import connectDB from './config/db';
+import { backfillJobSlugs } from './utils/backfillJobSlugs';
+import { seedCatalogProducts } from './utils/seedCatalogProducts';
+import { setIo } from './realtime';
 
 dotenv.config();
 
@@ -18,6 +21,9 @@ const io = new Server(httpServer, {
   }
 });
 
+// Let controllers broadcast without importing this file (see realtime.ts).
+setIo(io);
+
 let connectedUsersCount = 0;
 
 io.on('connection', (socket) => {
@@ -25,12 +31,18 @@ io.on('connection', (socket) => {
   connectedUsersCount++;
   
   // Broadcast updated count to all connected clients
-  io.emit('statsUpdate', { visitors: { daily: connectedUsersCount, monthly: 560, lifetime: 5420 } });
+  // Only the live connection count is real here; the dashboard reads its
+  // traffic and quote figures from /api/analytics/stats instead. This used
+  // to broadcast invented monthly and lifetime totals.
+  io.emit('statsUpdate', { connected: connectedUsersCount });
   
   socket.on('disconnect', () => {
     console.log(`User disconnected: ${socket.id}`);
     connectedUsersCount = Math.max(0, connectedUsersCount - 1);
-    io.emit('statsUpdate', { visitors: { daily: connectedUsersCount, monthly: 560, lifetime: 5420 } });
+    // Only the live connection count is real here; the dashboard reads its
+  // traffic and quote figures from /api/analytics/stats instead. This used
+  // to broadcast invented monthly and lifetime totals.
+  io.emit('statsUpdate', { connected: connectedUsersCount });
   });
 });
 
@@ -67,13 +79,18 @@ import mediaRoutes from './routes/mediaRoutes';
 import serviceRoutes from './routes/serviceRoutes';
 import activityRoutes from './routes/activityRoutes';
 import jobRoutes from './routes/jobRoutes';
+import qrProfileRoutes from './routes/qrProfileRoutes';
 import analyticsRoutes from './routes/analyticsRoutes';
 import siteSettingsRoutes from './routes/siteSettingsRoutes';
+import pptRoutes from './routes/pptRoutes';
 
 
 // Connect to MongoDB
 connectDB().then(() => {
   seedSuperAdmin();
+  // One-off: gives pre-existing jobs their /careers/<slug> URL.
+  backfillJobSlugs();
+  seedCatalogProducts();
 });
 
 import { upload } from './middleware/upload';
@@ -119,8 +136,10 @@ app.use('/api/services', serviceRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/monitoring', activityRoutes);
 app.use('/api/jobs', jobRoutes);
+app.use('/api/qr', qrProfileRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/site-settings', siteSettingsRoutes);
+app.use('/api/ppt', pptRoutes);
 
 
 // Static Images

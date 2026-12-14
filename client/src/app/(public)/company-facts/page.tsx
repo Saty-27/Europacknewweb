@@ -4,6 +4,7 @@ import Link from 'next/link';
 import ClientLogoSection from '../../../components/shared/ClientLogoSection';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://europackindia.com/company-facts' },
   title: 'Europack Company Facts | Industrial Packaging Company',
   description: 'Europack is an industrial packaging company based in India with 33+ years of experience, providing pallets, boxes, and turnkey packaging solutions globally.',
 };

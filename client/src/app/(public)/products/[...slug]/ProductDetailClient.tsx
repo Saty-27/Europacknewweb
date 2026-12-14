@@ -15,6 +15,8 @@ import { getCatalogProductPath } from '@/components/products/CatalogProductRoute
 import CategoryHubLinks from '@/components/seo/CategoryHubLinks';
 import AreasWeServe from '@/components/seo/AreasWeServe';
 import { categoryLandingContent } from '@/constants/categoryLandingContent';
+import ProductJsonLd from '@/components/products/ProductJsonLd';
+import SmartImage from '@/components/shared/SmartImage';
 
 // =====================================================
 // TYPES
@@ -667,13 +669,22 @@ export default function ProductDetailClient({
   product,
   allProducts,
   catalogCategoryId,
+  canonicalPath,
 }: {
   product: Product;
   allProducts: Product[];
   /** Catalog category to draw the "Product Lineup" from, when the caller knows it. */
   catalogCategoryId?: string;
+  /**
+   * The page's own URL path, for structured data. Needed because a landing
+   * page's `product.slug` is its *content* key, not its URL — 'molded-pallets'
+   * is served at /pressed-wood-pallets — so deriving the URL from the slug put
+   * dead URLs in the schema. CMS products, where the two agree, can omit it.
+   */
+  canonicalPath?: string;
 }) {
   const content = getContent(product.slug);
+  const pagePath = canonicalPath ?? `/${product.slug}`;
   // Prefer the caller's explicit id: `product.category` is display copy, so pages
   // like Seaworthy Packing ("Export Packaging") matched nothing and rendered no
   // lineup at all, hiding product pages that exist.
@@ -698,6 +709,27 @@ export default function ProductDetailClient({
 
   return (
     <div className="bg-white min-h-screen">
+
+      {/*
+        Product + FAQPage + BreadcrumbList. These landing pages carried only the
+        site-wide WebSite/Organization/LocalBusiness graph from the root layout,
+        while the sub-product pages below them had full product markup — exactly
+        backwards, since these are the pages targeting the head terms. The FAQ
+        array handed in is the same one the visible accordion renders.
+      */}
+      <ProductJsonLd
+        name={product.title}
+        description={product.description}
+        images={allImages}
+        category={product.category}
+        path={pagePath}
+        faq={content.faq ?? []}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Products', path: '/products' },
+          { name: product.title, path: pagePath },
+        ]}
+      />
 
       {/* ── MOBILE STICKY CTA ── */}
       <div className="md:hidden fixed bottom-6 left-4 right-4 z-50 flex gap-3">
@@ -729,10 +761,12 @@ export default function ProductDetailClient({
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
             {/* Main Image */}
             <div className="aspect-[4/3] rounded-[40px] overflow-hidden bg-slate-50 border border-slate-100 relative group">
-              <img
+              <SmartImage
                 src={activeImage}
                 alt={product.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                priority
+                sizes="(max-width: 1024px) 100vw, 44vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
               <div className="absolute top-6 left-6 bg-[#FF6600] text-white px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest">
@@ -838,10 +872,11 @@ export default function ProductDetailClient({
                          className="group bg-white rounded-[40px] border border-slate-100 p-6 hover:shadow-2xl hover:shadow-orange-500/5 transition-all duration-500 flex flex-col"
                        >
                           <div className="relative h-60 rounded-[30px] overflow-hidden mb-8 bg-slate-50 border border-slate-100 flex items-center justify-center">
-                             <img 
-                               src={p.img} 
-                               alt={p.name} 
-                               className="w-full h-full object-contain p-10 group-hover:scale-110 transition-transform duration-700 mix-blend-multiply opacity-80"
+                             <SmartImage
+                               src={p.img}
+                               alt={p.name}
+                               sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                               className="object-contain p-10 group-hover:scale-110 transition-transform duration-700 mix-blend-multiply opacity-80"
                                onError={(e: any) => {
                                  e.target.src = '/images/product_icon_placeholder.png';
                                }}
@@ -1240,8 +1275,13 @@ export default function ProductDetailClient({
                 transition={{ delay: i * 0.08 }}
               >
                 <Link href={`/${p.slug}`} className="group block no-underline">
-                  <div className="aspect-[4/3] rounded-3xl overflow-hidden bg-slate-50 mb-4 border border-slate-100 group-hover:shadow-xl group-hover:border-orange-100 transition-all">
-                    <img src={getImageUrl(p.image)} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="relative aspect-[4/3] rounded-3xl overflow-hidden bg-slate-50 mb-4 border border-slate-100 group-hover:shadow-xl group-hover:border-orange-100 transition-all">
+                    <SmartImage
+                      src={getImageUrl(p.image)}
+                      alt={p.title}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
                   <span className="text-[9px] font-black text-[#FF6600] uppercase tracking-widest block mb-1">{p.category}</span>
                   <h3 className="text-base font-black text-slate-900 group-hover:text-[#FF6600] transition-colors tracking-tight">{p.title}</h3>
@@ -1261,6 +1301,7 @@ export default function ProductDetailClient({
                 <button
                   className="w-full flex items-center justify-between gap-4 px-8 py-6 text-left"
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                  aria-expanded={openFaq === i}
                 >
                   <span className="font-black text-slate-900 text-sm pr-4">{item.q}</span>
                   <ChevronDown
@@ -1268,11 +1309,22 @@ export default function ProductDetailClient({
                     className={`text-[#FF6600] shrink-0 transition-transform duration-300 ${openFaq === i ? 'rotate-180' : ''}`}
                   />
                 </button>
-                {openFaq === i && (
-                  <div className="px-8 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                    {item.a}
+                {/*
+                  Answers stay in the DOM and are collapsed with CSS. Rendering
+                  only the open one left every answer out of the served HTML on
+                  these landing pages — /wooden-pallets, /metal-pallets and the
+                  other category pages — which are the pages the site most wants
+                  to rank. The sub-product template was fixed the same way.
+                */}
+                <div
+                  className={`grid transition-all duration-300 ${openFaq === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-8 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                      {item.a}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             ))}
           </div>
@@ -1295,8 +1347,13 @@ export default function ProductDetailClient({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {content.relatedBlogs?.map((blog, i) => (
               <Link key={i} href={`/blog/${blog.slug}`} className="group no-underline block">
-                <div className="aspect-[16/7] rounded-3xl overflow-hidden mb-4 border border-slate-100 group-hover:shadow-xl transition-all">
-                  <img src={blog.img} alt={blog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="relative aspect-[16/7] rounded-3xl overflow-hidden mb-4 border border-slate-100 group-hover:shadow-xl transition-all">
+                  <SmartImage
+                    src={blog.img}
+                    alt={blog.title}
+                    sizes="(max-width: 768px) 100vw, 46vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
                 <span className="text-[9px] font-black text-[#FF6600] uppercase tracking-widest block mb-2">{blog.cat}</span>
                 <h3 className="text-lg font-black text-slate-900 group-hover:text-[#FF6600] transition-colors tracking-tight">

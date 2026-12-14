@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from 'react-hot-toast';
-import CookieConsent from "@/components/shared/CookieConsent";
 import PageTracker from "@/components/shared/PageTracker";
 import { Suspense } from "react";
 import { fetchAPI } from "../lib/api";
@@ -25,7 +24,15 @@ export async function generateMetadata(): Promise<Metadata> {
   try {
     const res = await fetchAPI('/site-settings');
     if (res && res.success && res.data) {
-      if (res.data.googleSiteVerification) googleVerification = res.data.googleSiteVerification;
+      // The CMS field had a whole `<meta ... />` tag pasted into it, so Next
+      // emitted a second verification meta whose content was escaped HTML.
+      // Take the token out of whatever shape the field is in.
+      const raw = res.data.googleSiteVerification;
+      if (raw) {
+        const tagged = /content\s*=\s*["']([^"']+)["']/i.exec(raw);
+        const token = (tagged ? tagged[1] : raw).trim();
+        if (token && !token.includes('<')) googleVerification = token;
+      }
       yahooVerification = res.data.yahooSiteVerification || '';
       bingVerification = res.data.bingSiteVerification || '';
     }
@@ -37,7 +44,11 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL('https://europackindia.com'),
     title: "Europack - India’s Largest Industrial Packaging Experts",
     description: "Europack is India's trusted leader in ISPM-15 certified wooden crates, wooden pallets, corrugated boxes, dunnage bags, and precision industrial packaging. 33+ years, 3000+ clients.",
-    keywords: "wooden pallets, corrugated boxes, industrial packaging, custom crates, Europack, Europack India, EuropackIndia, Euroapack, Euroapack India, export packaging, ISPM-15, dunnage bags, stretch wrap, anti-rust coating",
+  // No `keywords` meta. Google has ignored it since 2009, Bing treats a stuffed
+  // one as a spam signal, and this domain has a doorway-page history that makes
+  // gratuitous spam signals a bad trade. The homepage's copy carried deliberate
+  // misspellings ("Euroapack", "EuropackIndia") to catch typo searches — exactly
+  // the pattern not worth carrying for zero ranking value.
     openGraph: {
       title: "Europack - India’s Largest Industrial Packaging Experts",
       description: "India's trusted leader in ISPM-15 certified industrial packaging. 3000+ clients, 33+ years.",
@@ -75,7 +86,11 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="google-site-verification" content="F5nSikuoKput_ywJswJk3Mz6kOyEVGZxD6KrQCNmMP8" />
+        {/*
+          The google-site-verification meta is emitted once, by
+          `verification.google` in generateMetadata above. A hardcoded copy here
+          meant the page carried two of them.
+        */}
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
         {googleAnalyticsId && (
           <>
@@ -169,6 +184,19 @@ export default async function RootLayout({
                     "addressRegion": "Maharashtra",
                     "postalCode": "400056",
                     "addressCountry": "IN"
+                  },
+                  // Hemant Wooden Packaging, who outrank us on every shared
+                  // query, carry GeoCoordinates on every page and we carried
+                  // none. It is a modest signal on its own, but it is one of
+                  // the few local ones that costs nothing to supply.
+                  // NOTE: this is the Vile Parle West / 400056 locality centre.
+                  // Replace it with the exact pin from the Google Business
+                  // Profile once that profile exists — the profile is what
+                  // actually drives the local pack; this only corroborates it.
+                  "geo": {
+                    "@type": "GeoCoordinates",
+                    "latitude": 19.0994,
+                    "longitude": 72.8434
                   },
                   "openingHoursSpecification": [{
                     "@type": "OpeningHoursSpecification",
@@ -294,7 +322,6 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <PageTracker />
         </Suspense>
-        <CookieConsent />
         {children}
       </body>
     </html>

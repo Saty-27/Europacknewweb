@@ -20,7 +20,6 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: item.seo?.metaTitle || `${item.title} | Case Study | Europack`,
     description: item.seo?.metaDescription || item.subtitle,
-    keywords: item.seo?.keywords || [],
     openGraph: {
       title: item.seo?.metaTitle || item.title,
       description: item.seo?.metaDescription || item.subtitle,

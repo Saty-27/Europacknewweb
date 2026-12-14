@@ -33,6 +33,21 @@ export const getJobById = async (req: Request, res: Response) => {
   }
 };
 
+export const getJobBySlug = async (req: Request, res: Response) => {
+  try {
+    // Public endpoint, so it only ever serves an active role. A deactivated or
+    // deleted job must 404 so the page disappears from the site and the sitemap
+    // together, rather than lingering on a URL nothing links to.
+    const job = await Job.findOne({ slug: req.params.slug, active: true });
+    if (!job) {
+      return res.status(404).json({ success: false, error: 'Job not found' });
+    }
+    res.status(200).json({ success: true, job });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+};
+
 export const createJob = async (req: Request, res: Response) => {
   try {
     const job = await Job.create(req.body);

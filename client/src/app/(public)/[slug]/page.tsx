@@ -72,7 +72,6 @@ export async function generateMetadata({
   return {
     title: `${product.title} - Industrial Packaging - Europack`,
     description: product.description,
-    keywords: product.features?.join(', '),
     openGraph: {
       title: product.title,
       description: product.description,

@@ -193,7 +193,7 @@ for (const category of productsData) {
         product,
         category,
         subCategory: sub,
-        content: generateProductContent(product, category),
+        content: generateProductContent(product, category, slug),
         relatedProducts,
       });
     }
@@ -210,6 +210,53 @@ for (const route of routes) {
   const existing = routeBySlug.get(route.slug);
   if (existing && existing.type === 'rich' && route.type === 'catalog') continue;
   routeBySlug.set(route.slug, route);
+}
+
+/**
+ * Catalog leaf pages that stay in the index despite coming out of the template.
+ *
+ * Measured on the live pages (8-word shingles, nav and footer stripped), any two
+ * catalog pages in the same category share 85-90% of their body copy, and 64%
+ * across categories. That is the same thin-content shape as the 7,700 doorway
+ * blog posts this site just finished removing, so the generated leaves are
+ * noindexed until their copy is genuinely differentiated.
+ *
+ * Two exemptions, and the reason for each:
+ *
+ *  - A product with its own `spec` table. Those twenty pallet pages carry real
+ *    per-product dimensions, load ratings, timber and standards, and each states
+ *    its own distinct term rather than the shared head term — see the `seoTitle`
+ *    comment in productsData.ts. "cp3 pallet size" is a real query with a real
+ *    answer on that page, and the answer differs from every sibling.
+ *
+ *  - The two VCI pages. They are the only VCI pages on the domain, and VCI
+ *    packaging is one of the terms the business is actively chasing. Noindexing
+ *    them would take the site out of that market entirely. They still need their
+ *    copy differentiating from each other and from /silica-gel — currently 89-90%
+ *    shared — so this exemption is a stay of execution, not a clean bill.
+ *
+ * Nothing here belongs in robots.txt. A `Disallow` would stop Google reading the
+ * `noindex` at all, and the pages would linger in the index unread.
+ */
+const INDEXABLE_GENERATED_SLUGS = new Set([
+  'vci-paper',
+  'vci-film',
+  // Exact-match URLs for three priority keywords. They were caught by the
+  // duplicate sweep when they were generated boilerplate; each now carries a
+  // process video with the specification written out underneath, so there is a
+  // real page here rather than a near-copy of its siblings.
+  'shrink-wrapping',
+  'export-packing',
+]);
+
+/**
+ * Whether this flat route should be indexed. Rich landing pages always are;
+ * generated catalog leaves are the exception above.
+ */
+export function isFlatRouteIndexable(route: FlatSeoRoute): boolean {
+  if (route.type === 'rich') return true;
+  if (route.product.spec) return true;
+  return INDEXABLE_GENERATED_SLUGS.has(route.slug);
 }
 
 export function getFlatSeoRoutes() {

@@ -29,3 +29,14 @@ next-env.d.ts
 # OS files
 .DS_Store
 Thumbs.db
+# The deck library. Written both ways on purpose: with the slash it matches
+# a real directory, without it a symlink — and here it IS a symlink, so the
+# directory-only form silently missed it and `git add -A` would have staged
+# a link pointing at a path that does not exist on the server.
+ppt-library/
+ppt-library
+**/ppt-library
+PPT-Combined/
+
+# Scratch output from a build check; never committed.
+.next-buildcheck/

@@ -41,7 +41,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/industries/:path*',
+        // `:path*` matches ZERO or more segments, so this rule used to match
+        // `/industries` itself and redirect it to `/industries` — an infinite
+        // 308 loop on a page that is in the sitemap and linked from the
+        // homepage. `:slug` requires exactly one segment, which is all the
+        // retired /industries/<name> URLs ever had.
+        source: '/industries/:slug',
         destination: '/industries',
         permanent: true,
       },
@@ -107,62 +112,62 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/products/pallet-systems/metal-pallets',
-        destination: '/products/metal-pallets/galvanized-pallet',
+        destination: '/metal-pallets',
         permanent: true,
       },
       {
         source: '/products/pallet-systems/plastic-pallets',
-        destination: '/products/plastic-pallets/export-plastic-pallet',
+        destination: '/plastic-pallets',
         permanent: true,
       },
       {
         source: '/products/pallet-systems/paper-pallets',
-        destination: '/products/paper-pallets/honeycomb-paper-pallet',
+        destination: '/paper-pallets',
         permanent: true,
       },
       {
         source: '/products/wooden-boxes-crates/wooden-crates',
-        destination: '/products/wooden-boxes/wooden-crates',
+        destination: '/wooden-boxes',
         permanent: true,
       },
       {
         source: '/products/wooden-boxes-crates/heavy-equipment-boxes',
-        destination: '/products/wooden-boxes/heavy-equipment-boxes',
+        destination: '/wooden-boxes',
         permanent: true,
       },
       {
         source: '/products/wooden-boxes-crates/plywood-boxes',
-        destination: '/products/plywood-boxes/standard-export-boxes',
+        destination: '/plywood-boxes',
         permanent: true,
       },
       {
         source: '/products/wooden-boxes-crates/ispm-15-certified-boxes',
-        destination: '/products/plywood-boxes/ispm15-certified',
+        destination: '/plywood-boxes',
         permanent: true,
       },
       {
         source: '/products/protective-materials/vci-paper',
-        destination: '/products/packaging-materials/vci-paper',
+        destination: '/vci-paper',
         permanent: true,
       },
       {
         source: '/products/protective-materials/vci-film',
-        destination: '/products/packaging-laminates/vci-film',
+        destination: '/vci-film',
         permanent: true,
       },
       {
         source: '/products/protective-materials/silica-gel',
-        destination: '/products/packaging-materials/silica-gel',
+        destination: '/packaging-materials',
         permanent: true,
       },
       {
         source: '/products/protective-materials/aluminum-foil',
-        destination: '/products/packaging-laminates/aluminum-foil',
+        destination: '/packaging-laminates',
         permanent: true,
       },
       {
         source: '/products/protective-materials/rust-preventive-spray',
-        destination: '/products/packaging-materials/rust-preventive-spray',
+        destination: '/packaging-materials',
         permanent: true,
       },
       {
@@ -172,12 +177,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/products/vacuum-wrapping/shrink-wrapping',
-        destination: '/shrink-wrapping',
+        destination: '/services/shrink-wrapping',
         permanent: true,
       },
       {
         source: '/products/vacuum-wrapping/stretch-wrapping',
-        destination: '/stretch-wrapping',
+        destination: '/services/stretch-wrapping',
         permanent: true,
       },
       {
@@ -187,17 +192,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/products/corrugated-cargo-securing/dunnage-bags',
-        destination: '/dunnage-bags',
+        destination: '/inflatable-dunnage-bags',
         permanent: true,
       },
       {
         source: '/products/corrugated-cargo-securing/ratchet-belts',
-        destination: '/products/lashing-materials/ratchet-belt',
+        destination: '/lashing-materials',
         permanent: true,
       },
       {
         source: '/products/corrugated-cargo-securing/container-lashing',
-        destination: '/container-lashing',
+        destination: '/services/container-lashing-stuffing',
         permanent: true,
       },
     ]

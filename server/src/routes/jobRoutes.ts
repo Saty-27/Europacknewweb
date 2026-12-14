@@ -7,6 +7,9 @@ const router = express.Router();
 // Public Routes
 router.get('/', jobController.getAllJobs);
 router.get('/settings', jobController.getJobSettings);
+// Public: the per-role page at /careers/<slug>. Declared before '/:id' so the
+// literal path wins over the id parameter.
+router.get('/slug/:slug', jobController.getJobBySlug);
 
 // Protected Routes (Admin only)
 router.post('/', protect, jobController.createJob);

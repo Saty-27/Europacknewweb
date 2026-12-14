@@ -2,6 +2,7 @@ import GalleryClient from './GalleryClient';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://europackindia.com/gallery' },
   title: 'Industrial Packaging Gallery | Europack Portfolio',
   description: 'Explore our 26+ industrial packaging projects.',
 };

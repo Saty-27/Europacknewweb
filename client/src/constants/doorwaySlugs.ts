@@ -9,9 +9,9 @@
 export const DOORWAY_REDIRECT_TARGETS: Record<string, string> = {
   "wooden-pallets": "/wooden-pallets",
   "seaworthy-packing": "/seaworthy-packing",
-  "wooden-boxes": "/wooden-crates",
+  "wooden-boxes": "/wooden-boxes",
   "corrugated-boxes": "/corrugated-boxes",
-  "shrink-wrapping": "/shrink-wrapping"
+  "shrink-wrapping": "/services/shrink-wrapping"
 };
 
 export const DOORWAY_SLUG_SUFFIXES: Record<string, string> = {
@@ -3099,7 +3099,7 @@ supplier-near-waghodia-for-industrial-packaging
 supplier-near-waghodia-gidc-for-industrial-packaging
 supplier-near-waghodia-road-for-industrial-packaging
 supplier-near-wagle-estate-for-industrial-packaging`,
-  // 1540 slugs -> /wooden-crates
+  // 1540 slugs -> /wooden-boxes
   'wooden-boxes': `
 dealer-near-airoli-for-industrial-packaging
 dealer-near-ajwa-road-for-industrial-packaging
@@ -6183,7 +6183,7 @@ supplier-near-waghodia-for-industrial-packaging
 supplier-near-waghodia-gidc-for-industrial-packaging
 supplier-near-waghodia-road-for-industrial-packaging
 supplier-near-wagle-estate-for-industrial-packaging`,
-  // 1540 slugs -> /shrink-wrapping
+  // 1540 slugs -> /services/shrink-wrapping
   'shrink-wrapping': `
 dealer-near-airoli-for-industrial-packaging
 dealer-near-ajwa-road-for-industrial-packaging

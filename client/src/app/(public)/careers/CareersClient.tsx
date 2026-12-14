@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -16,6 +17,7 @@ import Counter from '@/components/common/Counter';
 
 interface Job {
   _id: string;
+  slug?: string;
   title: string;
   department: string;
   location: string;
@@ -105,16 +107,21 @@ const SectionHeader = ({ tag, title, desc, centered = false }: { tag: string, ti
   </div>
 );
 
-export default function CareersClient() {
+/**
+ * initialJobs is fetched on the server in page.tsx and rendered into the HTML.
+ * Without it the role list only appeared after the browser's fetch, so a crawler
+ * saw an empty list and no link to any /careers/<slug> page. The effect below
+ * still runs, to pick up a role posted since the page was cached.
+ */
+export default function CareersClient({ initialJobs = [] }: { initialJobs?: Job[] }) {
   const [activeDept, setActiveDept] = useState('All');
-  const [expandedJob, setExpandedJob] = useState<string | null>(null);
   const [faqOpenIdx, setFaqOpenIdx] = useState<number | null>(0);
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isPartnerModalOpen, setIsPartnerModalOpen] = useState(false);
   const [selectedJob, setSelectedJob] = useState<string | undefined>(undefined);
-  const [jobs, setJobs] = useState<Job[]>([]);
+  const [jobs, setJobs] = useState<Job[]>(initialJobs);
   const [settings, setSettings] = useState<{ visible: boolean }>({ visible: true });
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(initialJobs.length === 0);
 
   useEffect(() => {
     const loadData = async () => {
@@ -398,11 +405,18 @@ export default function CareersClient() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    className={`group bg-white rounded-[40px] border border-slate-100 overflow-hidden transition-all duration-500 ${expandedJob === job._id ? 'shadow-2xl ring-2 ring-[#FF6600]/10' : 'hover:shadow-xl'}`}
+                    className="group bg-white rounded-[40px] border border-slate-100 overflow-hidden transition-all duration-500 hover:shadow-xl"
                   >
-                    <div 
-                      onClick={() => setExpandedJob(expandedJob === job._id ? null : job._id)}
-                      className="p-10 flex flex-col md:flex-row md:items-center justify-between gap-8 cursor-pointer"
+                    {/*
+                      The card links to the role's own page instead of expanding
+                      in place. An accordion kept every role on one URL, which
+                      meant Google had a single /careers page for all of them and
+                      could index none of them as a job. Each role now has a real
+                      page with JobPosting schema.
+                    */}
+                    <Link
+                      href={`/careers/${job.slug ?? job._id}`}
+                      className="block p-10 md:flex md:items-center md:justify-between gap-8"
                     >
                       <div className="space-y-4">
                         <div className="flex gap-3">
@@ -415,49 +429,17 @@ export default function CareersClient() {
                           <span className="flex items-center gap-2"><Briefcase size={12} className="text-[#FF6600]"/> {job.department}</span>
                           <span className="flex items-center gap-2"><Clock size={12} className="text-[#FF6600]"/> {job.experience}</span>
                         </div>
+                        {/* The summary stays on the card so the listing is not a
+                            wall of titles, and so the page has real text. */}
+                        <p className="text-slate-500 text-sm font-medium leading-relaxed max-w-2xl pt-1">{job.description}</p>
                       </div>
-                      <div className="flex items-center gap-6">
-                         <button 
-                           onClick={(e) => {
-                             e.stopPropagation();
-                             setSelectedJob(job.title);
-                             setIsApplyModalOpen(true);
-                           }}
-                           className="px-10 py-5 bg-[#1A1F2C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-[#FF6600] transition-all"
-                         >
-                            Apply Now
-                         </button>
-                         <div className={`w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:text-[#FF6600] transition-all ${expandedJob === job._id ? 'rotate-180 bg-orange-50' : ''}`}>
-                            <ChevronDown size={20} />
-                         </div>
+                      <div className="flex items-center gap-6 mt-8 md:mt-0 shrink-0">
+                        <span className="px-10 py-5 bg-[#1A1F2C] text-white rounded-2xl text-[10px] font-black uppercase tracking-widest group-hover:bg-[#FF6600] transition-all">
+                          View Role
+                        </span>
                       </div>
-                    </div>
-                    
-                    {expandedJob === job._id && (
-                      <motion.div 
-                        initial={{ height: 0 }}
-                        animate={{ height: 'auto' }}
-                        className="px-10 pb-10 border-t border-slate-50"
-                      >
-                        <div className="pt-10 max-w-3xl space-y-8">
-                           <div className="space-y-4">
-                              <h4 className="text-[10px] font-black text-[#FF6600] uppercase tracking-widest">Role Description</h4>
-                              <p className="text-slate-500 text-sm font-medium leading-relaxed">{job.fullDescription}</p>
-                           </div>
-                           <div className="space-y-4">
-                              <h4 className="text-[10px] font-black text-[#FF6600] uppercase tracking-widest">Technical Requirements</h4>
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                 {job.requirements.map((req, ridx) => (
-                                   <div key={ridx} className="flex items-center gap-3 text-sm font-bold text-slate-600">
-                                      <div className="w-1.5 h-1.5 rounded-full bg-[#FF6600]" />
-                                      {req}
-                                   </div>
-                                 ))}
-                              </div>
-                           </div>
-                        </div>
-                      </motion.div>
-                    )}
+                    </Link>
+
                   </motion.div>
                 ))
               )}
