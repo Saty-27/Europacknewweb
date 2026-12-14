@@ -96,14 +96,25 @@ Make sure `PPT_ROOT` points at wherever they land.
 
 ## 5. Two things that are overdue
 
-1. **Rotate `JWT_SECRET`.** The current one is in three commits already
-   pushed to GitHub, so anyone who can read the repo can mint admin tokens.
-   Generate a new one, put it in `server/.env`, restart. Every admin session
-   is signed out, which is the point.
+1. **`JWT_SECRET` has been rotated locally — now do the server.**
+
+   A new 48-byte secret is already in your local `server/.env`. The VPS
+   still has the old one, which is in four commits on GitHub, so until you
+   copy it across anyone who can read the repo can still mint admin tokens
+   for the live site.
+
+   Read the new value from your own file:
 
    ```
-   node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+   grep '^JWT_SECRET=' server/.env
    ```
+
+   Put that line into the server's `server/.env`, replacing the old
+   `JWT_SECRET=`, then restart the API. Every admin session is signed out —
+   that is the point, and it is what makes the leaked one worthless.
+
+   The previous `.env` is backed up beside it as `.env.backup-<timestamp>`,
+   ignored by git, in case you need to compare.
 
 2. **Renew the domain — it expires 18 December.**
 
