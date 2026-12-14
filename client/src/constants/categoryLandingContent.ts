@@ -1,4 +1,5 @@
 import { categoryLandingPages, type CategoryLanding, type CategoryProcess } from './categoryLandingPages';
+import { getCategoryExtraFaqs } from '@/constants/productFaqs';
 import { resolveBlogCards } from './blogCardIndex';
 
 /**
@@ -46,7 +47,10 @@ function toRichContent(entry: CategoryLanding) {
     comparisonLabel: entry.comparisonLabel,
     manufacturingSteps: processSteps[entry.process],
     relatedBlogs: resolveBlogCards(entry.relatedBlogSlugs),
-    faq: entry.faq,
+    // The technical FAQs written beside each category, plus the buyer-side ones
+    // (how to order, what drives the price, which alternative to choose) from
+    // productFaqs.ts. Together that is 11-12 per landing page, all hand-written.
+    faq: [...entry.faq, ...getCategoryExtraFaqs(entry.slug)],
     // caseStudy is deliberately omitted — we have no verified client result for
     // these categories and will not invent one.
     images: [entry.image],

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getFlatSeoRoute, getFlatSeoRoutes } from '@/lib/flatSeoRoutes';
+import { getFlatSeoRoute, getFlatSeoRoutes, isFlatRouteIndexable } from '@/lib/flatSeoRoutes';
 import ProductDetailClient from '@/app/(public)/products/[...slug]/ProductDetailClient';
 import ProductSubDetailClient from '@/app/(public)/products/[...slug]/ProductSubDetailClient';
+import ComplianceLinks from '@/components/seo/ComplianceLinks';
 
 export function buildFlatSeoMetadata(slug: string): Metadata {
   const route = getFlatSeoRoute(slug);
@@ -15,14 +16,6 @@ export function buildFlatSeoMetadata(slug: string): Metadata {
     return {
       title: route.metaTitle,
       description: route.description,
-      keywords: [
-        keyword,
-        `${keyword} mumbai`,
-        `${keyword} vadodara`,
-        'industrial packaging',
-        'export packaging',
-        'Europack India',
-      ],
       alternates: { canonical: `https://europackindia.com/${route.slug}` },
       openGraph: {
         title: route.metaTitle,
@@ -37,8 +30,11 @@ export function buildFlatSeoMetadata(slug: string): Metadata {
   return {
     title: route.content.metaTitle.replace('| Europack India', '| Europack'),
     description: route.content.metaDescription,
-    keywords: route.content.keyFeatures.slice(0, 8).join(', '),
     alternates: { canonical: `https://europackindia.com/${route.slug}` },
+    // `follow` deliberately stays on: the page is still a real page a buyer can
+    // reach, and its links to the category hub and to sibling products should
+    // keep carrying weight. Only the page's own indexing is withdrawn.
+    ...(isFlatRouteIndexable(route) ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: route.content.metaTitle,
       description: route.content.metaDescription,
@@ -69,6 +65,7 @@ export default function FlatSeoRoutePage({ slug }: { slug: string }) {
       }));
 
     return (
+      <>
       <ProductDetailClient
         product={{
           _id: route.slug,
@@ -82,17 +79,24 @@ export default function FlatSeoRoutePage({ slug }: { slug: string }) {
         }}
         allProducts={allProducts}
         catalogCategoryId={route.catalogCategoryId}
+        canonicalPath={`/${route.slug}`}
       />
+      {/* Internal links into the ISPM-15 cluster — see ComplianceLinks. */}
+      <ComplianceLinks />
+      </>
     );
   }
 
   return (
-    <ProductSubDetailClient
-      product={route.product}
-      category={route.category}
-      subCategory={route.subCategory}
-      content={route.content}
-      relatedProducts={route.relatedProducts}
-    />
+    <>
+      <ProductSubDetailClient
+        product={route.product}
+        category={route.category}
+        subCategory={route.subCategory}
+        content={route.content}
+        relatedProducts={route.relatedProducts}
+      />
+      <ComplianceLinks />
+    </>
   );
 }

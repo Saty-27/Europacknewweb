@@ -13,10 +13,22 @@ import ProductDetailClient from './ProductDetailClient';
 // ────────────────────────────────────────────────────
 // CMS PRODUCT HELPERS (single-slug: /products/cms-slug)
 // ────────────────────────────────────────────────────
+/**
+ * Single-segment /products/<slug> serves CMS-only products.
+ *
+ * Catalogue rows are excluded deliberately. They are mirrored into the same
+ * collection so the admin panel can edit them, but each already has its real
+ * page at /products/<category>/<slug> and a flat route besides. Letting them
+ * answer here too would publish a thin third copy of all 115 — three URLs
+ * competing for one query, which is the duplication this site has spent a
+ * long time removing.
+ */
 async function getCmsProduct(slug: string) {
   try {
     const res = await fetchAPI(`/products/slug/${slug}`, { next: { revalidate: 0 } });
-    return res.success ? res.data : null;
+    const data = res.success ? res.data : null;
+    if (!data || data.source === 'catalog') return null;
+    return data;
   } catch {
     return null;
   }
@@ -25,7 +37,8 @@ async function getCmsProduct(slug: string) {
 async function getAllCmsProducts() {
   try {
     const res = await fetchAPI('/products', { next: { revalidate: 0 } });
-    return res.success ? res.data : [];
+    const rows = res.success ? res.data : [];
+    return Array.isArray(rows) ? rows.filter((p: any) => p?.source !== 'catalog') : [];
   } catch {
     return [];
   }
@@ -53,17 +66,16 @@ export async function generateMetadata({
   if (slug.length === 2) {
     // Catalog product: /products/[category]/[productSlug]
     const [category, productSlug] = slug;
-    return buildCatalogProductMetadata(category, productSlug);
+    return await buildCatalogProductMetadata(category, productSlug);
   }
 
   // CMS product: /products/[slug]
   const cmsSlug = slug[0];
   const product = await getCmsProduct(cmsSlug);
-  if (!product) return { title: 'Product Not Found - Europack' };
+  if (!product) return { title: 'Product Not Found - Europack', robots: { index: false, follow: false } };
   return {
     title: `${product.title} - Industrial Packaging - Europack`,
     description: product.description,
-    keywords: product.features?.join(', '),
     openGraph: { title: product.title, description: product.description, images: [product.image].filter(Boolean) },
   };
 }
@@ -88,7 +100,9 @@ export default async function ProductCatchAllPage({
   if (slug.length === 1) {
     const cmsSlug = slug[0];
     const [product, allProducts] = await Promise.all([getCmsProduct(cmsSlug), getAllCmsProducts()]);
-    if (!product) return <ProductNotFound />;
+    // A real 404, not a 200 carrying a "not found" page: a soft 404 keeps the
+    // URL in the index and invites Google to crawl it again.
+    if (!product) notFound();
     return <ProductDetailClient product={product} allProducts={allProducts} />;
   }
 

@@ -3,9 +3,9 @@ import NewHomepageClient from './HomepageClient';
 import StructuredData from '../../components/public/StructuredData';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://europackindia.com/' },
   title: "Europack - India’s Largest Industrial Packaging Experts",
   description: "Europack is India's trusted leader in ISPM-15 certified wooden crates, wooden pallets, corrugated boxes, dunnage bags, and precision industrial packaging. 33+ years, 3000+ customers.",
-  keywords: ["wooden pallets", "corrugated boxes", "industrial packaging", "custom crates", "Europack", "Europack India", "EuropackIndia", "Euroapack", "Euroapack India", "export packaging", "ISPM-15", "dunnage bags"],
   openGraph: {
     title: "Europack - India’s Largest Industrial Packaging Experts",
     description: "India's trusted leader in ISPM-15 certified industrial packaging. 3000+ customers, 33+ years.",

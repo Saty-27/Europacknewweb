@@ -403,7 +403,7 @@ function Services() {
   const items = [
     { name: 'Crate Packing', img: '/images/services/ai/crate_packing.png', href: '/services', desc: 'Custom ISPM-15 wooden crates for heavy machinery and export cargo.' },
     { name: 'Stretch Wrapping', img: '/images/services/ai/stretch_wrapping.png', href: '/stretch-wrapping', desc: 'Automated pallet stretch wrapping for load stability and protection.' },
-    { name: 'Anti-Rust Coating', img: '/images/services/ai/anti_rust.png', href: '/packaging-materials/rust-preventive-spray', desc: 'VCI film treatment and anti-rust oil for long-term metal protection.' },
+    { name: 'Anti-Rust Coating', img: '/images/services/ai/anti_rust.png', href: '/rust-preventive-spray', desc: 'VCI film treatment and anti-rust oil for long-term metal protection.' },
     { name: 'Export lashing', img: '/images/services/ai/export_lashing_clean.png', href: '/container-lashing', desc: 'High-tension lashing for ODC cargo, containers, and flatracks.' },
     { name: 'Vacuum Packing', img: '/images/services/ai/vacuum_packing.png', href: '/vacuum-packing', desc: 'Moisture-proof aluminum barrier foil packing for sensitive electronics.' },
     { name: 'Wooden Pallets', img: '/images/services/ai/wooden_pallets.png', href: '/wooden-pallets', desc: 'Custom 2-way and 4-way entry pallets for domestic and export use.' },
@@ -618,8 +618,12 @@ function Industries() {
           }}
           whileHover={{ animationPlayState: "paused" }}
         >
+          {/*
+            These cards linked /industries/<slug>, and no such route exists — all
+            eight 308'd to /industries. Eight redirects straight off the homepage.
+          */}
           {[...industries, ...industries].map((item, idx) => (
-            <Link href={`/industries/${item.slug}`} key={idx} passHref>
+            <Link href="/industries" key={idx} passHref>
               <motion.div
                 whileHover={{ y: -12, scale: 1.05 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}

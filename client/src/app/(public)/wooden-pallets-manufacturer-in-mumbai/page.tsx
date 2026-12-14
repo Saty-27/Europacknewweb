@@ -78,14 +78,6 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: [
-    'wooden pallet manufacturer in Mumbai',
-    'wooden pallet manufacturers Mumbai',
-    'pallet manufacturer Mumbai',
-    'wooden pallets Mumbai',
-    'ISPM-15 pallets Mumbai',
-    'export pallets JNPT',
-  ],
   alternates: { canonical: `https://europackindia.com${PATH}` },
   openGraph: {
     title: TITLE,

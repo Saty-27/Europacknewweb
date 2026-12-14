@@ -47,9 +47,20 @@ export default function CreateJobPage() {
       });
       if (res.success) {
         router.push('/admin/jobs');
+      } else {
+        alert(res.error || 'The server rejected the job listing.');
       }
-    } catch (error) {
-      alert('Failed to create job listing.');
+    } catch (error: any) {
+      // The old handler threw the reason away and always said "Failed to
+      // create job listing", so an expired session and a missing field
+      // looked identical and neither told you what to do. fetchAPI throws
+      // the server's message, so show it.
+      const msg = String(error?.message || '');
+      if (/token|identity|denied|unauthor/i.test(msg)) {
+        alert('Your admin session has expired. Sign in again, then post the role — nothing you have typed is lost.');
+      } else {
+        alert(msg ? `Could not create the job listing:\n\n${msg}` : 'Could not create the job listing. Check the backend is running.');
+      }
     } finally {
       setLoading(false);
     }

@@ -81,14 +81,6 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  keywords: [
-    'wooden pallet manufacturer in Vadodara',
-    'wooden pallet manufacturers Vadodara',
-    'pallet manufacturer Vadodara',
-    'wooden pallets Baroda',
-    'CP pallets Vadodara',
-    'GIDC pallet supplier',
-  ],
   alternates: { canonical: `https://europackindia.com${PATH}` },
   openGraph: {
     title: TITLE,

@@ -3,7 +3,7 @@ import { createBlog, h2, h3, p, ul, cta, link } from './blogTemplate';
 export const palletBlogs4 = {
   'best-wooden-pallet-supplier-mumbai': createBlog(
     'pallet-11', 'best-wooden-pallet-supplier-mumbai',
-    'Best Wooden Pallet Supplier Near Me in Mumbai (2026 Guide)',
+    'Best Wooden Pallet Supplier Near Me in Mumbai',
     'Find the best wooden pallet supplier in Mumbai. Compare quality, pricing, certification, and delivery capabilities to choose the right partner for your business.',
     '/images/blog/pallet-supplier.png', 'Top wooden pallet suppliers in Mumbai', 'Wooden Pallets',
     [
@@ -43,7 +43,7 @@ export const palletBlogs4 = {
       link('View Our Full Product Catalog', '/products'),
     ],
     {
-      metaTitle: 'Best Wooden Pallet Supplier in Mumbai – 2026 Guide',
+      metaTitle: 'Best Wooden Pallet Supplier in Mumbai',
       metaDescription: 'Find the best wooden pallet supplier near you in Mumbai. Compare quality, pricing, ISPM-15 certification. Expert buying guide from Europack, Mumbai\'s leading manufacturer since 1993.',
       keywords: ['wooden pallet supplier mumbai', 'pallet supplier near me', 'best pallet manufacturer mumbai', 'wooden pallet dealer navi mumbai', 'pallet supplier bhiwandi'],
       faqs: [
@@ -153,12 +153,12 @@ export const palletBlogs4 = {
 
   'wooden-pallet-price-mumbai-2026': createBlog(
     'pallet-14', 'wooden-pallet-price-mumbai-2026',
-    'Wooden Pallet Price in Mumbai – Latest 2026 Guide',
-    'Updated 2026 price guide for wooden pallets in Mumbai. Compare prices by type, size, timber grade, and treatment. Get the best deals from verified manufacturers.',
-    '/images/gallery/2024-01-06 (1).webp', 'Wooden pallet price comparison chart Mumbai 2026', 'Wooden Pallets',
+    'Wooden Pallet Price in Mumbai – Latest Price Guide',
+    'Price guide for wooden pallets in Mumbai. Compare prices by type, size, timber grade, and treatment. Get the best deals from verified manufacturers.',
+    '/images/gallery/2024-01-06 (1).webp', 'Wooden pallet price comparison chart, Mumbai', 'Wooden Pallets',
     [
-      p(`Wooden pallet prices in Mumbai fluctuate based on timber availability, seasonal demand, GST policies, and raw material costs. This comprehensive 2026 price guide gives you the latest market rates across all pallet types, helping you budget accurately and negotiate effectively with suppliers. All prices are ex-factory rates from the Navi Mumbai industrial area.`),
-      h2('2026 Price Guide: Standard Pallets'),
+      p(`Wooden pallet prices in Mumbai fluctuate based on timber availability, seasonal demand, GST policies, and raw material costs. This price guide gives you the latest market rates across all pallet types, helping you budget accurately and negotiate effectively with suppliers. All prices are ex-factory rates from the Navi Mumbai industrial area.`),
+      h2('Price Guide: Standard Pallets'),
       ul([
         'Pine 2-Way Pallet (1200x800mm): ₹300 – ₹550',
         'Pine 4-Way Pallet (1200x800mm): ₹400 – ₹700',
@@ -196,11 +196,11 @@ export const palletBlogs4 = {
       cta('Get Latest Pallet Prices – Free Quote in 24 Hours'),
     ],
     {
-      metaTitle: 'Wooden Pallet Price in Mumbai 2026 – Complete Rate Guide',
-      metaDescription: 'Latest 2026 wooden pallet prices in Mumbai. Pine, hardwood, Euro, CP pallets. Volume discounts up to 30%. Get free quotes from Europack manufacturer.',
-      keywords: ['wooden pallet price mumbai', 'pallet cost india 2026', 'pallet rate mumbai', 'wooden pallet manufacturer price', 'cheap pallets mumbai', 'bulk pallet pricing'],
+      metaTitle: 'Wooden Pallet Price in Mumbai – Complete Rate Guide',
+      metaDescription: 'Current wooden pallet prices in Mumbai. Pine, hardwood, Euro, CP pallets. Volume discounts up to 30%. Get free quotes from Europack manufacturer.',
+      keywords: ['wooden pallet price mumbai', 'pallet cost india', 'pallet rate mumbai', 'wooden pallet manufacturer price', 'cheap pallets mumbai', 'bulk pallet pricing'],
       faqs: [
-        { question: 'What is the cost of a wooden pallet in Mumbai in 2026?', answer: 'Standard pine pallets cost ₹300-700 in 2026. Hardwood pallets range from ₹600-1,100. Euro pallets cost ₹750-1,500. Prices vary by size, timber grade, and quantity ordered.' },
+        { question: 'What is the cost of a wooden pallet in Mumbai?', answer: 'Standard pine pallets cost ₹300-700. Hardwood pallets range from ₹600-1,100. Euro pallets cost ₹750-1,500. Prices vary by size, timber grade, and quantity ordered.' },
         { question: 'How can I get the cheapest pallet price?', answer: 'Order in bulk (500+ units for 15-20% discount), plan ahead to avoid rush premiums, consider annual contracts for locked pricing, and buy directly from manufacturers rather than traders.' },
       ]
     }, 7, 3400

@@ -1,8 +1,10 @@
 import { MetadataRoute } from 'next'
 import { fetchAPI } from '@/lib/api'
+import { getIndexableVideos } from '@/constants/videosData'
+import { complianceGuides } from '@/constants/complianceGuides'
 import { productsData } from '@/constants/productsData'
 import { getAllProductSlugs } from '@/lib/productContentGenerator'
-import { getFlatSeoRoutes } from '@/lib/flatSeoRoutes'
+import { getFlatSeoRoutes, isFlatRouteIndexable } from '@/lib/flatSeoRoutes'
 import { servicesData } from '@/data/servicesData'
 import { getAllMockBlogs } from '@/data/allBlogs'
 import { getCatalogProductPath } from '@/components/products/CatalogProductRoutePage'
@@ -98,12 +100,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }))
 
-  const flatSeoRoutes = getFlatSeoRoutes().map((route) => ({
-    url: `${baseUrl}/${route.slug}`,
-    lastModified: CONTENT_LAST_MODIFIED,
-    changeFrequency: 'weekly' as const,
-    priority: route.slug === 'seaworthy-packing' ? 0.95 : 0.9,
-  }));
+  // Only the routes that are actually indexable. Submitting a noindexed URL is a
+  // contradictory instruction: the sitemap says "index this", the page says not to.
+  // The generated catalog leaves stay crawlable and linked from /products — they
+  // just stop being advertised. See isFlatRouteIndexable for which, and why.
+  const flatSeoRoutes = getFlatSeoRoutes()
+    .filter(isFlatRouteIndexable)
+    .map((route) => ({
+      url: `${baseUrl}/${route.slug}`,
+      lastModified: CONTENT_LAST_MODIFIED,
+      changeFrequency: 'weekly' as const,
+      priority: route.slug === 'seaworthy-packing' ? 0.95 : 0.9,
+    }));
 
   // The hand-written articles in src/data. They were never submitted before — the
   // sitemap only carried the 7,700 generated doorway stubs that have now been removed.
@@ -121,11 +129,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   // Dynamic products (from CMS backend if any)
+  //
+  // CMS rows only. The 115 catalogue products are mirrored into the same
+  // collection so the admin panel can edit them, but each already appears
+  // here through its flat SEO route — including them again added 100 root
+  // URLs to this file in one go, which is exactly the uncontrolled growth
+  // this sitemap was trimmed to avoid. A retired product is dropped too.
   let productRoutes: any[] = []
   try {
     const productsRes = await fetchAPI('/products')
     if (productsRes.success) {
-      productRoutes = productsRes.data.map((p: any) => ({
+      productRoutes = (productsRes.data as any[])
+        .filter((p) => p?.source !== 'catalog' && p?.active !== false)
+        .map((p: any) => ({
         url: `${baseUrl}/${p.slug}`,
         lastModified: new Date(p.updatedAt || new Date()),
         changeFrequency: 'monthly' as const,
@@ -152,14 +168,73 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('Sitemap: Failed to fetch blogs', e)
   }
 
+  // The ISPM-15 / treatment cluster. These are high priority deliberately: the
+  // competitor who outranks us puts one URL in five on this topic and we had
+  // none, and an exporter searching "ISPM-15 certification" is the same person
+  // who then needs pallets and crates.
+  const complianceRoutes = complianceGuides.map((g) => ({
+    url: `${baseUrl}/${g.slug}`,
+    lastModified: CONTENT_LAST_MODIFIED,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }))
+
+  // Video pages that carry a written process. The library entries that are only
+  // an embed are noindex, so they are left out here too — a sitemap should not
+  // list a URL we are telling Google not to index.
+  const videoRoutes = getIndexableVideos().map((v) => ({
+    url: `${baseUrl}/videos/${v.slug}`,
+    lastModified: CONTENT_LAST_MODIFIED,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }))
+
+  // Dynamic job pages. Only active roles are listed, and the API only returns
+  // active ones, so deactivating or deleting a role in the admin drops its URL
+  // from the sitemap on the next revalidation — no manual step, and no sitemap
+  // entry pointing at a 404.
+  let jobRoutes: any[] = []
+  try {
+    const jobsRes = await fetchAPI('/jobs?active=true')
+    if (jobsRes.success) {
+      jobRoutes = (jobsRes.jobs || [])
+        .filter((j: any) => j.slug)
+        .map((j: any) => ({
+          url: `${baseUrl}/careers/${j.slug}`,
+          lastModified: new Date(j.updatedAt || new Date()),
+          changeFrequency: 'weekly' as const,
+          // Job pages turn over, but they reach Google's jobs index, which is a
+          // far less contested surface than ordinary results.
+          priority: 0.5,
+        }))
+    }
+  } catch (e) {
+    console.error('Sitemap: Failed to fetch jobs', e)
+  }
+
+  // The material-choice hub. Priority 0.9: it targets one of the four stated
+  // priority keywords and is the parent of the five category pages.
+  const industrialPalletsRoute = [
+    {
+      url: `${baseUrl}/industrial-pallets`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+  ]
+
   const routes = [
-    ...staticRoutes, 
+    ...staticRoutes,
+    ...industrialPalletsRoute, 
     ...cityRoutes,
     ...serviceRoutes,
     ...flatSeoRoutes,
     ...articleRoutes,
     ...productRoutes, 
-    ...blogRoutes
+    ...blogRoutes,
+    ...jobRoutes,
+    ...videoRoutes,
+    ...complianceRoutes
   ]
 
   return Array.from(new Map(routes.map((route) => [route.url, route])).values())

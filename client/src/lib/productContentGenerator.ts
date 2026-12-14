@@ -1,4 +1,5 @@
 import { Category } from '../constants/productsData';
+import { getProductFaqs } from '@/constants/productFaqs';
 
 export interface GeneratedProductContent {
   metaTitle: string;
@@ -211,7 +212,14 @@ export function generateProductContent(
     id: string; name: string; subTitle: string; specs: string[]; img: string;
     seoTitle?: string; h1?: string;
   },
-  category: Category
+  category: Category,
+  /**
+   * The page's flat slug, used to look up hand-written FAQs in productFaqs.ts.
+   * Passed in rather than derived because getProductFlatSlug lives in
+   * flatSeoRoutes, which imports this module — deriving it here would be a
+   * circular import. Omitted, the page just gets the generic FAQ set.
+   */
+  flatSlug?: string
 ): GeneratedProductContent {
   const meta = getMeta(category.id);
   const productName = product.name;
@@ -445,18 +453,36 @@ The specification is the part worth getting right. ${meta.certifications[0]} com
   // Lead time is stated once here and matches the specs table. The two used to
   // disagree: the table said 3-10 working days while the FAQ said 3-5 for
   // standard and 7-12 for custom.
-  const faq = [
+  // Hand-written, product-specific questions come first — see productFaqs.ts.
+  // What follows is a deliberately SHORT generic tail: four questions that cannot
+  // be made product-specific without inventing figures. The generated set used to
+  // be eight, identical across every catalog page, which added shared text to
+  // pages that already overlapped 85-90%. Replacing four of them with real
+  // per-product content lowers the duplication and raises the useful content at
+  // the same time.
+  const specificFaq = flatSlug ? getProductFaqs(flatSlug) : [];
+
+  const genericFaq = [
+    { q: 'What is the minimum order?', a: 'It varies by configuration and we would rather quote your actual quantity than publish a number that is wrong for most orders. Tell us what you need and we will confirm.' },
+    { q: 'How long does it take?', a: 'Standard configurations run 3–10 working days from order confirmation. A custom design adds to that depending on tooling. Where capacity allows we will take urgent work — say so when you enquire rather than after.' },
+    { q: 'Do you deliver to Pune, Nashik or the port?', a: `Yes. We supply across the Mumbai metropolitan region, Pune, Nashik and the Gujarat GIDC belt, and deliver direct to JNPT, Mundra, Chennai, Vizag and Kolkata, working to your CHA's timeline. For an export order, send us the stuffing date rather than a required-by date.` },
+    { q: 'Can you help choose the right specification?', a: `Yes, at no cost. Our packaging engineers will go through the cargo, the route and the destination's requirements with you before anything is quoted. Getting this wrong is more expensive than the ${shortNoun}.` },
+  ];
+
+  // Where there is no hand-written set, fall back to the fuller generic list so
+  // the page is not left with four questions.
+  const fallbackFaq = [
     { q: `What load will ${productName} take?`, a: meta.loadRange
         ? `The standard range is ${meta.loadRange}. Higher ratings are a design question rather than a catalogue one — send us the load and how it sits, and we will tell you what it needs.`
         : `Load rating depends entirely on configuration for this type. Send us the cargo weight and how it is distributed and we will specify against it.` },
     { q: `Is it ${meta.certifications[0]} certified?`, a: `Yes. Compliance documentation — certificates, treatment records and test reports — ships with the consignment, because the paperwork arriving late is what actually holds cargo at a checkpoint.` },
     { q: 'Can I get a custom size?', a: `Yes, and it is the normal case rather than a special order. Give us the cargo dimensions, weight, stacking requirement and transport mode, and the ${shortNoun} is built to those.` },
-    { q: 'What is the minimum order?', a: 'It varies by configuration and we would rather quote your actual quantity than publish a number that is wrong for most orders. Tell us what you need and we will confirm.' },
-    { q: 'How long does it take?', a: 'Standard configurations run 3–10 working days from order confirmation. A custom design adds to that depending on tooling. Where capacity allows we will take urgent work — say so when you enquire rather than after.' },
-    { q: 'Do you deliver to Pune, Nashik or the port?', a: `Yes. We supply across the Mumbai metropolitan region, Pune, Nashik and the Gujarat GIDC belt, and deliver direct to JNPT, Mundra, Chennai, Vizag and Kolkata, working to your CHA's timeline. For an export order, send us the stuffing date rather than a required-by date.` },
     { q: `What is ${productName} made from?`, a: `${meta.material}. Which grade you get depends on the load, how long it is in transit and what the destination requires — it is not a single fixed recipe.` },
-    { q: 'Can you help choose the right specification?', a: `Yes, at no cost. Our packaging engineers will go through the cargo, the route and the destination's requirements with you before anything is quoted. Getting this wrong is more expensive than the ${shortNoun}.` },
   ];
+
+  const faq = specificFaq.length
+    ? [...specificFaq, ...genericFaq]
+    : [...fallbackFaq, ...genericFaq];
 
   // The generated "case study" is gone. It assigned one of four write-ups by
   // `product.id.charCodeAt(0) % 4`, so the same claim — "saving approximately

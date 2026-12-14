@@ -24,13 +24,22 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'src/constants/doorwaySlugs.ts');
 
-/** Doorway slug prefix (the seoData product id) -> the product page it redirects to. */
+/**
+ * Doorway slug prefix (the seoData product id) -> the product page it redirects to.
+ *
+ * Every target must be a page that is itself indexable. /wooden-crates and
+ * /shrink-wrapping are generated catalog leaves and are now noindexed (see
+ * isFlatRouteIndexable), so ~2,600 retired doorway URLs were about to 301 onto
+ * pages that decline indexing — throwing away whatever those old URLs still
+ * carry. They point at the indexable equivalent instead: the wooden boxes
+ * category hub, and the hand-written shrink wrapping service page.
+ */
 const TARGETS = {
   'wooden-pallets': '/wooden-pallets',
   'seaworthy-packing': '/seaworthy-packing',
-  'wooden-boxes': '/wooden-crates',
+  'wooden-boxes': '/wooden-boxes',
   'corrugated-boxes': '/corrugated-boxes',
-  'shrink-wrapping': '/shrink-wrapping',
+  'shrink-wrapping': '/services/shrink-wrapping',
 };
 
 // --- real articles: hand-written, must never be redirected -------------------

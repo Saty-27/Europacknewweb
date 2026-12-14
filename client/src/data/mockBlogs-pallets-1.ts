@@ -3,7 +3,7 @@ import { createBlog, h2, h3, p, ul, img, cta, divider, link } from './blogTempla
 export const palletBlogs = {
   'wooden-pallet-manufacturer-mumbai': createBlog(
     'pallet-1', 'wooden-pallet-manufacturer-mumbai',
-    'Wooden Pallet Manufacturer in Mumbai – Types, Prices & Export Guide (2025)',
+    'Wooden Pallet Manufacturer in Mumbai – Types, Prices & Export Guide',
     'Complete buying guide for wooden pallets in Mumbai. Compare types, prices, ISPM-15 certification, and find the best manufacturer for your industrial needs.',
     '/images/blog/wooden-pallets.png',
     'Wooden pallet manufacturer in Mumbai warehouse',
@@ -32,8 +32,8 @@ export const palletBlogs = {
 
       img('/images/blog/wooden-pallets.png', 'Premium ISPM-15 certified wooden pallets manufactured at Europack Mumbai facility'),
 
-      h2('Wooden Pallet Prices in Mumbai (2026 Guide)'),
-      p(`Wooden pallet prices in Mumbai vary based on several factors including timber type, size, treatment method, and order quantity. Here is a general price range for 2026:`),
+      h2('Wooden Pallet Prices in Mumbai'),
+      p(`Wooden pallet prices in Mumbai vary based on several factors including timber type, size, treatment method, and order quantity. Here is a general price range:`),
       ul([
         'Standard Pine Pallet (1200x800mm): ₹350 – ₹650 per unit',
         'Hardwood Pallet (1200x1000mm): ₹550 – ₹950 per unit',
@@ -81,7 +81,7 @@ export const palletBlogs = {
       link('Explore Our Complete Product Range', '/products'),
     ],
     {
-      metaTitle: 'Wooden Pallet Manufacturer in Mumbai – Types, Prices & Export Guide (2025)',
+      metaTitle: 'Wooden Pallet Manufacturer in Mumbai – Types, Prices & Export Guide',
       metaDescription: 'Leading wooden pallet manufacturer in Mumbai since 1993. ISPM-15 certified. 2-way, 4-way, export pallets. Get prices & free quotes. 50,000+ pallets/month.',
       keywords: ['wooden pallet manufacturer mumbai', 'wooden pallets mumbai', 'pallet manufacturer navi mumbai', 'ISPM-15 pallets mumbai', 'export pallets india', 'wooden pallet price mumbai', 'industrial pallets mumbai', 'pallet supplier near me'],
       faqs: [
@@ -161,7 +161,7 @@ export const palletBlogs = {
       link('View Our Wooden Pallet Product Range', '/products'),
     ],
     {
-      metaTitle: '2-Way vs 4-Way Wooden Pallets – Complete Comparison Guide (2025)',
+      metaTitle: '2-Way vs 4-Way Wooden Pallets – Complete Comparison Guide',
       metaDescription: 'Detailed comparison of 2-way vs 4-way wooden pallets. Learn about load capacity, pricing, handling differences, and which type suits your warehouse and export needs.',
       keywords: ['2 way pallet', '4 way pallet', 'types of wooden pallets', 'stringer vs block pallet', 'wooden pallet types india', 'export pallets mumbai', 'pallet comparison guide'],
       faqs: [
@@ -239,7 +239,7 @@ export const palletBlogs = {
       link('View All Export Packaging Solutions', '/services'),
     ],
     {
-      metaTitle: 'ISPM-15 Certification for Export Pallets – Complete Guide (2025)',
+      metaTitle: 'ISPM-15 Certification for Export Pallets – Complete Guide',
       metaDescription: 'Learn everything about ISPM-15 certification for wooden pallets. Heat treatment process, compliance requirements, and how to avoid export rejections. Expert guide from Europack Mumbai.',
       keywords: ['ISPM-15 certification', 'heat treated pallets', 'export pallets india', 'ISPM 15 meaning', 'phytosanitary treatment wood', 'export packaging compliance', 'wooden pallet certification mumbai'],
       faqs: [

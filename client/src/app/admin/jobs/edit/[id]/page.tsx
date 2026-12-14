@@ -78,9 +78,18 @@ export default function EditJobPage({ params }: { params: Promise<{ id: string }
       });
       if (res.success) {
         router.push('/admin/jobs');
+      } else {
+        alert(res.error || 'The server rejected the change.');
       }
-    } catch (error) {
-      alert('Failed to update job listing.');
+    } catch (error: any) {
+      // Same reason as the create page: a generic message hid whether the
+      // session had expired or a field was invalid.
+      const msg = String(error?.message || '');
+      if (/token|identity|denied|unauthor/i.test(msg)) {
+        alert('Your admin session has expired. Sign in again, then save — nothing you have typed is lost.');
+      } else {
+        alert(msg ? `Could not update the job listing:\n\n${msg}` : 'Could not update the job listing. Check the backend is running.');
+      }
     } finally {
       setLoading(false);
     }

@@ -31,7 +31,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: settings.seo.metaTitle,
     description: settings.seo.metaDescription,
-    keywords: settings.seo.keywords || [],
     openGraph: {
       title: settings.seo.metaTitle,
       description: settings.seo.metaDescription,

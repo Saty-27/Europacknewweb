@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Plus, Minus, HelpCircle } from 'lucide-react';
 
 const blogFaqs = [
@@ -56,20 +56,21 @@ export default function BlogFAQ() {
                       {openIndex === i ? <Minus size={18} /> : <Plus size={18} />}
                    </div>
                 </button>
-                <AnimatePresence>
-                   {openIndex === i && (
-                     <motion.div
-                       initial={{ height: 0, opacity: 0 }}
-                       animate={{ height: 'auto', opacity: 1 }}
-                       exit={{ height: 0, opacity: 0 }}
-                       className="overflow-hidden"
-                     >
-                        <div className="px-8 pb-8 pt-2">
-                           <p className="text-slate-500 leading-relaxed font-medium">{faq.a}</p>
-                        </div>
-                     </motion.div>
-                   )}
-                </AnimatePresence>
+                {/*
+                   Collapsed with CSS, not unmounted. `openIndex` starts at 0, so
+                   only the first answer was ever in the served HTML and the other
+                   three never reached a crawler. Same fix as TechFAQ and the
+                   product templates.
+                */}
+                <div
+                   className={`grid transition-all duration-500 ${openIndex === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+                >
+                   <div className="overflow-hidden">
+                      <div className="px-8 pb-8 pt-2">
+                         <p className="text-slate-500 leading-relaxed font-medium">{faq.a}</p>
+                      </div>
+                   </div>
+                </div>
              </div>
            ))}
         </div>

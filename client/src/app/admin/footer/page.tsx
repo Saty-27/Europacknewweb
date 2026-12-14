@@ -513,8 +513,21 @@ export default function FooterManager() {
                         <div>
                            <PreviewHeading color={footer.typography.headingColor}>Contact</PreviewHeading>
                            <div className="mt-4 space-y-2 text-[10px] opacity-70">
-                             <p>{footer.contact.address.substring(0, 40)}...</p>
-                             <p className="text-orange-400 font-bold">{footer.contact.phones[0]}</p>
+                             {/* The saved shape is contact.headOffice.{address,phones},
+                                 and each phone is an object, not a string. This preview
+                                 read contact.address and contact.phones[0] — an older
+                                 shape — so `.substring` ran on undefined and took the
+                                 whole admin page down with a client-side exception.
+                                 Read defensively: a preview must never be the reason
+                                 an editing screen will not open. */}
+                             <p>
+                                {footer.contact?.headOffice?.address
+                                  ? `${footer.contact.headOffice.address.substring(0, 40)}...`
+                                  : 'No address set'}
+                             </p>
+                             <p className="text-orange-400 font-bold">
+                                {footer.contact?.headOffice?.phones?.[0]?.number ?? 'No phone set'}
+                             </p>
                            </div>
                         </div>
                      )}

@@ -19,8 +19,14 @@ const IconRenderer = ({ name, size = 20, className = "" }: { name: string, size?
   return <Icon size={size} className={className} />;
 };
 
-export default function ProductsClient() {
-  const [activeCategory, setActiveCategory] = useState(productsData[0].id);
+/**
+ * `catalog` is productsData with the admin panel's edits laid over it,
+ * resolved on the server and passed down. It falls back to the file so this
+ * component still renders if it is ever used without the prop.
+ */
+export default function ProductsClient({ catalog }: { catalog?: Category[] } = {}) {
+  const data: Category[] = catalog && catalog.length ? catalog : productsData;
+  const [activeCategory, setActiveCategory] = useState(data[0].id);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -40,7 +46,7 @@ export default function ProductsClient() {
       { threshold: 0.2, rootMargin: '-20% 0% -60% 0%' }
     );
 
-    productsData.forEach((cat) => {
+    data.forEach((cat) => {
       const el = document.getElementById(cat.id);
       if (el) observer.observe(el);
     });
@@ -62,8 +68,8 @@ export default function ProductsClient() {
   };
 
   const filteredData = terms.length === 0
-    ? productsData
-    : productsData
+    ? data
+    : data
         .map(cat => {
           // A category-level hit ("wooden pallets") keeps the whole lineup rather
           // than only the products that happen to repeat the category name.
@@ -148,7 +154,7 @@ export default function ProductsClient() {
               <div className="bg-white rounded-[32px] border border-slate-100 p-6 shadow-sm hidden lg:block">
                  <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 mb-6 px-2">Catalog Hub</h3>
                  <div className="space-y-1 max-h-[60vh] overflow-y-auto no-scrollbar pr-2">
-                    {productsData.map((cat) => (
+                    {data.map((cat) => (
                       <button
                         key={cat.id}
                         onClick={() => {
@@ -170,7 +176,7 @@ export default function ProductsClient() {
 
               {/* Mobile Quick Chips */}
               <div className="lg:hidden flex gap-2 overflow-x-auto no-scrollbar pb-4 -mx-6 px-6">
-                {productsData.map((cat) => (
+                {data.map((cat) => (
                   <button
                     key={cat.id}
                     onClick={() => {

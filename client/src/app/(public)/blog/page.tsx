@@ -21,7 +21,7 @@ import { getAllMockBlogs } from '@/data/allBlogs';
 import { fetchAPI } from '@/lib/api';
 
 const featuredPost = {
-  title: 'Wooden Pallet Manufacturer in Mumbai – Types, Prices & Export Guide (2025)',
+  title: 'Wooden Pallet Manufacturer in Mumbai – Types, Prices & Export Guide',
   excerpt: 'Complete buying guide for wooden pallets in Mumbai. Compare types, prices, ISPM-15 certification, and find the best manufacturer for your industrial needs. Serving Fortune 500 clients since 1993.',
   category: 'Wooden Pallets',
   author: 'Europack',
