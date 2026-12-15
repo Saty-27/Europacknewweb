@@ -12,23 +12,50 @@
  * Safe to run again at any time; files already converted are skipped in
  * milliseconds. Worth re-running after adding decks to the library.
  */
+// Must come before anything that reads process.env at import time: PPT_ROOT
+// is resolved the moment lib/pptPaths loads.
+import 'dotenv/config';
 import fs from 'fs';
 import path from 'path';
 import { PPT_ROOT } from '../lib/pptPaths';
 import { ensurePreview, isConvertible, sofficeBin, previewPlan } from '../controllers/pptPreview';
 
-function walk(dir: string, out: string[] = []): string[] {
+/**
+ * Walk the library. Symlinks are followed, because the library root and some
+ * folders inside it are symlinks to the volume the decks really live on — a
+ * plain isDirectory() check reports those as neither file nor folder and
+ * silently walks past them. Real paths already seen are remembered so a
+ * symlink pointing back up cannot loop forever.
+ */
+function walk(dir: string, out: string[] = [], seen = new Set<string>()): string[] {
+  let real: string;
+  try {
+    real = fs.realpathSync(dir);
+  } catch {
+    return out;
+  }
+  if (seen.has(real)) return out;
+  seen.add(real);
+
   let entries: fs.Dirent[];
   try {
     entries = fs.readdirSync(dir, { withFileTypes: true });
   } catch {
     return out;
   }
+
   for (const e of entries) {
-    if (e.name.startsWith('.')) continue;
+    // '~$name.docx' is Word's lock file, not a document.
+    if (e.name.startsWith('.') || e.name.startsWith('~$')) continue;
     const full = path.join(dir, e.name);
-    if (e.isDirectory()) walk(full, out);
-    else if (e.isFile() && isConvertible(path.extname(e.name))) out.push(full);
+    let stat: fs.Stats;
+    try {
+      stat = fs.statSync(full); // follows symlinks, unlike the Dirent
+    } catch {
+      continue; // a broken symlink
+    }
+    if (stat.isDirectory()) walk(full, out, seen);
+    else if (stat.isFile() && isConvertible(path.extname(e.name))) out.push(full);
   }
   return out;
 }
@@ -62,6 +89,12 @@ async function main() {
 
   const skipped = all.length - files.length;
   const work = limit > 0 ? files.slice(0, limit) : files;
+
+  if (!all.length) {
+    console.error(`\nNo documents found under ${PPT_ROOT}.`);
+    console.error('If the library lives elsewhere, set PPT_ROOT in server/.env and run this again.');
+    process.exit(1);
+  }
 
   console.log(`${all.length} document(s) found, ${work.length} to check${skipped ? `, ${skipped} too large to convert` : ''}.\n`);
 

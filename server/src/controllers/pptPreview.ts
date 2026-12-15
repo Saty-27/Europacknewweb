@@ -37,7 +37,7 @@ export function isConvertible(ext: string): boolean {
 
 /** Past this a conversion ties up the box for too long to be worth it. */
 const MAX_CONVERT_BYTES = Math.max(
-  parseInt(process.env.PPT_PREVIEW_MAX_BYTES || String(400 * 1024 * 1024), 10) || 400 * 1024 * 1024,
+  parseInt(process.env.PPT_PREVIEW_MAX_BYTES || String(800 * 1024 * 1024), 10) || 800 * 1024 * 1024,
   1024 * 1024
 );
 
