@@ -1,27 +1,17 @@
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import { Package } from 'lucide-react';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { fetchAPI } from '../../../../lib/api';
-import { productsData } from '../../../../constants/productsData';
-import {
-  getAllProductSlugs,
-} from '../../../../lib/productContentGenerator';
-import CatalogProductRoutePage, { buildCatalogProductMetadata } from '@/components/products/CatalogProductRoutePage';
-import ProductDetailClient from './ProductDetailClient';
+import { getCatalogProductPath } from '@/components/products/CatalogProductRoutePage';
+import { getFlatSeoRoute, getProductFlatSlug } from '@/lib/flatSeoRoutes';
 
-// ────────────────────────────────────────────────────
-// CMS PRODUCT HELPERS (single-slug: /products/cms-slug)
-// ────────────────────────────────────────────────────
 /**
- * Single-segment /products/<slug> serves CMS-only products.
+ * Looks up a product added in the admin panel, to decide whether this address
+ * forwards somewhere real or answers 404.
  *
- * Catalogue rows are excluded deliberately. They are mirrored into the same
- * collection so the admin panel can edit them, but each already has its real
- * page at /products/<category>/<slug> and a flat route besides. Letting them
- * answer here too would publish a thin third copy of all 115 — three URLs
- * competing for one query, which is the duplication this site has spent a
- * long time removing.
+ * Catalogue rows are excluded deliberately: they come from the catalogue file,
+ * and are mirrored into the same collection only so the admin panel can edit
+ * them. Their address is /<product-name> and the two-segment branch above
+ * already forwards there.
  */
 async function getCmsProduct(slug: string) {
   try {
@@ -34,23 +24,14 @@ async function getCmsProduct(slug: string) {
   }
 }
 
-async function getAllCmsProducts() {
-  try {
-    const res = await fetchAPI('/products', { next: { revalidate: 0 } });
-    const rows = res.success ? res.data : [];
-    return Array.isArray(rows) ? rows.filter((p: any) => p?.source !== 'catalog') : [];
-  } catch {
-    return [];
-  }
-}
 
-// ────────────────────────────────────────────────────
-// STATIC PARAMS: all 130+ catalog products
-// ────────────────────────────────────────────────────
+/**
+ * Nothing is prebuilt here any more. Every catalogue product lives at
+ * /<product-name>, and this route only sends the old nested URL there, so
+ * there is no page worth generating ahead of time.
+ */
 export async function generateStaticParams() {
-  return getAllProductSlugs(productsData).map(({ category, productSlug }) => ({
-    slug: [category, productSlug],
-  }));
+  return [];
 }
 
 // ────────────────────────────────────────────────────
@@ -63,10 +44,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
 
+  // A nested catalogue URL redirects before anything renders, so building its
+  // full metadata would be work nobody ever sees.
   if (slug.length === 2) {
-    // Catalog product: /products/[category]/[productSlug]
-    const [category, productSlug] = slug;
-    return await buildCatalogProductMetadata(category, productSlug);
+    return { robots: { index: false, follow: true } };
   }
 
   // CMS product: /products/[slug]
@@ -90,39 +71,41 @@ export default async function ProductCatchAllPage({
 }) {
   const { slug } = await params;
 
-  // ── TWO segments ─ catalog product ──────────────────
+  /**
+   * Every product has one address: /<product-name>.
+   *
+   * A product used to be reachable at /products/<category>/<name> as well,
+   * with a canonical tag pointing at the short URL. A canonical is a hint —
+   * Google is free to ignore it, and two URLs for one product still split the
+   * signals between them. A permanent redirect is not a hint: the long URL
+   * stops existing, and everything it had earned moves to the short one.
+   *
+   * These URLs are no longer linked from anywhere on the site, so this only
+   * catches old links, bookmarks and whatever is still in the index.
+   */
   if (slug.length === 2) {
     const [category, productSlug] = slug;
-    return <CatalogProductRoutePage categorySlug={category} productSlug={productSlug} />;
+    const flatSlug = getProductFlatSlug(category, productSlug);
+    // Redirecting a URL that was never a product onto one that does not exist
+    // would turn a plain 404 into a redirect that ends in a 404. Only send
+    // them somewhere real.
+    if (!getFlatSeoRoute(flatSlug)) notFound();
+    permanentRedirect(getCatalogProductPath(category, productSlug));
   }
 
-  // ── ONE segment ─ CMS product ─────────────────────
+  // ── ONE segment ─ a product added in the admin panel ──────────────────
   if (slug.length === 1) {
     const cmsSlug = slug[0];
-    const [product, allProducts] = await Promise.all([getCmsProduct(cmsSlug), getAllCmsProducts()]);
+    // Same rule for products added in the admin panel: they answer at
+    // /<product-name> too, so this address only forwards.
+    const product = await getCmsProduct(cmsSlug);
     // A real 404, not a 200 carrying a "not found" page: a soft 404 keeps the
     // URL in the index and invites Google to crawl it again.
     if (!product) notFound();
-    return <ProductDetailClient product={product} allProducts={allProducts} />;
+    permanentRedirect(`/${cmsSlug}`);
   }
 
   // Fallback
   notFound();
 }
 
-function ProductNotFound() {
-  return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center p-12 text-center bg-slate-50 m-8 rounded-[60px]">
-      <div className="w-24 h-24 bg-orange-100 rounded-3xl flex items-center justify-center text-[#FF6600] mx-auto mb-8">
-        <Package size={48} />
-      </div>
-      <h2 className="text-4xl font-black text-slate-900 mb-4 tracking-tighter uppercase">Product Not Found</h2>
-      <p className="text-slate-500 max-w-md mx-auto mb-10 font-medium">
-        The product you are looking for might have been archived or moved to a different category.
-      </p>
-      <Link href="/products" className="bg-slate-900 text-white px-10 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-[#FF6600] transition-all no-underline">
-        Browse All Products
-      </Link>
-    </div>
-  );
-}
