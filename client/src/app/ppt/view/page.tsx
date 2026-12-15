@@ -1,14 +1,10 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { API_URL } from '../../../lib/api';
 
-const IMAGE = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'bmp', 'avif'];
-const VIDEO = ['mp4', 'mov', 'webm', 'm4v'];
-const AUDIO = ['mp3', 'wav', 'm4a', 'aac', 'ogg'];
-const TEXTY = ['txt', 'csv'];
 const OFFICE = ['ppt', 'pptx', 'pptm', 'pps', 'ppsx', 'odp', 'doc', 'docx', 'xls', 'xlsx'];
 
 /** Microsoft's online viewer refuses anything much over this. */
@@ -106,7 +102,6 @@ function Viewer() {
 
   // Conversion progress, for Office files that need one.
   const [pdfUrl, setPdfUrl] = useState('');
-  const [converting, setConverting] = useState(false);
   const [convertError, setConvertError] = useState('');
   const [seconds, setSeconds] = useState(0);
   const stopped = useRef(false);
@@ -129,7 +124,6 @@ function Viewer() {
   useEffect(() => {
     if (!minted || minted.preview.mode !== 'convert') return;
     stopped.current = false;
-    setConverting(true);
 
     const statusUrl = `${API_URL}/ppt/preview-status?token=${encodeURIComponent(minted.token)}`;
     const started = Date.now();
@@ -144,12 +138,10 @@ function Viewer() {
         if (stopped.current) return;
         if (data.ready) {
           setPdfUrl(absolute(`${API_URL}/ppt/preview?token=${encodeURIComponent(minted.token)}`));
-          setConverting(false);
           return;
         }
         if (data.error) {
           setConvertError(String(data.error));
-          setConverting(false);
           return;
         }
       } catch {
@@ -158,7 +150,6 @@ function Viewer() {
       // Six minutes is past the server's own conversion timeout.
       if (Date.now() - started > 6 * 60 * 1000) {
         setConvertError('The preview is taking too long. Download the file to open it instead.');
-        setConverting(false);
         return;
       }
       timer = setTimeout(tick, 2000);
@@ -168,11 +159,28 @@ function Viewer() {
     return () => { stopped.current = true; clearTimeout(timer); };
   }, [minted]);
 
-  const download = useCallback(() => {
+  /**
+   * Once there is something the browser itself can render, give it the whole
+   * tab rather than showing it inside a frame. Chrome's own PDF and image
+   * viewers have proper zoom, search, print and download, they work the same
+   * on a phone, and this is what anyone opening a shared link expects.
+   *
+   * replace() rather than assign(), so Back goes to wherever they came from
+   * instead of landing here and bouncing straight out again.
+   */
+  useEffect(() => {
+    if (minted?.preview.mode === 'native') window.location.replace(minted.url);
+  }, [minted]);
+
+  useEffect(() => {
+    if (pdfUrl) window.location.replace(pdfUrl);
+  }, [pdfUrl]);
+
+  const download = () => {
     mintLink(filePath, 'attachment')
       .then((r) => { window.location.href = r.url; })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : 'Could not download'));
-  }, [filePath]);
+  };
 
   if (!filePath) return <Shell name="No file" size={0}><p className="p-8 text-center text-sm text-red-600">No file was given.</p></Shell>;
   if (loading) return <Shell name={name} size={0}><p className="p-8 text-center text-sm text-slate-500">Opening…</p></Shell>;
@@ -180,19 +188,15 @@ function Viewer() {
 
   const { url, size, preview } = minted;
 
+  // Derived rather than held in state: a conversion is running exactly when
+  // this file needs one and has neither finished nor failed.
+  const converting = preview.mode === 'convert' && !pdfUrl && !convertError;
+
   let body: React.ReactNode;
-  if (IMAGE.includes(ext)) {
-    // eslint-disable-next-line @next/next/no-img-element
-    body = <img src={url} alt={name} className="mx-auto max-h-full max-w-full object-contain" />;
-  } else if (VIDEO.includes(ext)) {
-    body = <video src={url} controls className="mx-auto max-h-full max-w-full" />;
-  } else if (AUDIO.includes(ext)) {
-    body = <div className="p-10"><audio src={url} controls className="mx-auto w-full max-w-md" /></div>;
-  } else if (ext === 'pdf' || TEXTY.includes(ext)) {
-    body = <iframe src={url} title={name} className="h-full w-full border-0" />;
-  } else if (pdfUrl) {
-    // The converted copy, rendered by the browser's own PDF viewer.
-    body = <iframe src={pdfUrl} title={name} className="h-full w-full border-0" />;
+  if (preview.mode === 'native' || pdfUrl) {
+    // The redirect above is already under way; this is only on screen for the
+    // moment it takes.
+    body = <p className="p-8 text-center text-sm text-slate-500">Opening…</p>;
   } else if (converting) {
     body = <Converting seconds={seconds} />;
   } else if (

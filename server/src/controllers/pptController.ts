@@ -653,6 +653,28 @@ const MAX_ZIP_BYTES = Math.max(
   1024 * 1024
 );
 
+/**
+ * Content types for the files a browser can render itself. Sent only when the
+ * link is an inline one: without a real type Chrome treats the response as a
+ * binary blob and downloads it, which is the whole thing we are trying to
+ * stop. A download link keeps octet-stream, which is what makes the browser
+ * save it rather than try to open it.
+ */
+const INLINE_TYPES: Record<string, string> = {
+  pdf: 'application/pdf',
+  txt: 'text/plain; charset=utf-8',
+  csv: 'text/csv; charset=utf-8',
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif',
+  webp: 'image/webp', svg: 'image/svg+xml', bmp: 'image/bmp', avif: 'image/avif',
+  mp4: 'video/mp4', m4v: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime',
+  mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg',
+};
+
+function inlineTypeFor(filename: string): string {
+  const ext = (filename.split('.').pop() || '').toLowerCase();
+  return INLINE_TYPES[ext] || 'application/octet-stream';
+}
+
 export const streamFile = async (req: AuthRequest, res: Response) => {
   let rel: string;
   let disposition: string;
@@ -699,6 +721,10 @@ export const streamFile = async (req: AuthRequest, res: Response) => {
   const xaccel = process.env.PPT_XACCEL;
   if (xaccel) {
     res.setHeader('Content-Disposition', `${disposition}; filename*=UTF-8''${encoded}`);
+    res.setHeader(
+      'Content-Type',
+      disposition === 'inline' ? inlineTypeFor(filename) : 'application/octet-stream'
+    );
     res.setHeader('X-Accel-Redirect', `${xaccel.replace(/\/$/, '')}/${rel.split('/').map(encodeURIComponent).join('/')}`);
     return res.end();
   }
@@ -717,7 +743,10 @@ export const streamFile = async (req: AuthRequest, res: Response) => {
 
   res.setHeader('Content-Disposition', `${disposition}; filename*=UTF-8''${encoded}`);
   res.setHeader('Accept-Ranges', 'bytes');
-  res.setHeader('Content-Type', 'application/octet-stream');
+  res.setHeader(
+    'Content-Type',
+    disposition === 'inline' ? inlineTypeFor(filename) : 'application/octet-stream'
+  );
   res.setHeader('Cache-Control', 'private, max-age=0');
 
   const range = req.headers.range;
