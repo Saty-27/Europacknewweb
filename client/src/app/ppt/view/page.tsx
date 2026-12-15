@@ -1,18 +1,21 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { API_URL } from '../../../lib/api';
 
-const OFFICE = ['ppt', 'pptx', 'pptm', 'pps', 'ppsx', 'doc', 'docx', 'xls', 'xlsx'];
 const IMAGE = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'bmp', 'avif'];
 const VIDEO = ['mp4', 'mov', 'webm', 'm4v'];
 const AUDIO = ['mp3', 'wav', 'm4a', 'aac', 'ogg'];
 const TEXTY = ['txt', 'csv'];
+const OFFICE = ['ppt', 'pptx', 'pptm', 'pps', 'ppsx', 'odp', 'doc', 'docx', 'xls', 'xlsx'];
 
-/** Microsoft's viewer refuses anything much over this. */
+/** Microsoft's online viewer refuses anything much over this. */
 const OFFICE_LIMIT = 10 * 1024 * 1024;
+
+type PreviewPlan = { mode: 'native' | 'convert' | 'none'; reason?: string };
+type Minted = { url: string; token: string; size: number; preview: PreviewPlan };
 
 function formatBytes(b: number) {
   if (!b) return '';
@@ -22,8 +25,12 @@ function formatBytes(b: number) {
   return `${n < 10 && i > 0 ? n.toFixed(1) : Math.round(n)} ${u[i]}`;
 }
 
+function absolute(u: string) {
+  return /^https?:\/\//.test(u) ? u : `${window.location.origin}${u}`;
+}
+
 /** Module level, so it is not a dependency of any hook. */
-async function mintLink(filePath: string, disposition: 'inline' | 'attachment') {
+async function mintLink(filePath: string, disposition: 'inline' | 'attachment'): Promise<Minted> {
   const token = typeof window === 'undefined' ? '' : localStorage.getItem('adminToken') || '';
   const res = await fetch(`${API_URL}/ppt/link`, {
     method: 'POST',
@@ -32,10 +39,11 @@ async function mintLink(filePath: string, disposition: 'inline' | 'attachment') 
   });
   const data = await res.json().catch(() => ({ error: 'Bad response from server' }));
   if (!res.ok || data.success === false) throw new Error(data.error || 'Could not open this file');
-  const u = `${API_URL}/ppt/file?token=${encodeURIComponent(data.token)}`;
   return {
-    url: /^https?:\/\//.test(u) ? u : `${window.location.origin}${u}`,
+    url: absolute(`${API_URL}/ppt/file?token=${encodeURIComponent(data.token)}`),
+    token: data.token as string,
     size: (data.size as number) || 0,
+    preview: (data.preview as PreviewPlan) || { mode: 'none' },
   };
 }
 
@@ -65,40 +73,112 @@ function Shell({ name, size, onDownload, children }: {
   );
 }
 
+/**
+ * Shown while LibreOffice turns a deck into a PDF on the server. A 50 MB
+ * PowerPoint takes the better part of a minute the first time; after that the
+ * converted copy is cached and the same link opens instantly.
+ */
+function Converting({ seconds }: { seconds: number }) {
+  return (
+    <div className="mx-auto max-w-sm p-12 text-center">
+      <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-slate-900" />
+      <p className="mt-5 text-sm font-medium text-slate-800">Preparing the preview…</p>
+      <p className="mt-2 text-xs leading-relaxed text-slate-500">
+        The file is being converted so it can be read in the browser. This happens once per file —
+        opening it again is instant.
+      </p>
+      {seconds > 8 && (
+        <p className="mt-3 text-xs tabular-nums text-slate-400">{seconds}s — large files take longer.</p>
+      )}
+    </div>
+  );
+}
+
 function Viewer() {
   const params = useSearchParams();
   const filePath = params.get('path') || '';
   const name = filePath.split('/').pop() || 'File';
   const ext = (name.split('.').pop() || '').toLowerCase();
 
-  const [state, setState] = useState<{ url: string; size: number } | null>(null);
+  const [minted, setMinted] = useState<Minted | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+
+  // Conversion progress, for Office files that need one.
+  const [pdfUrl, setPdfUrl] = useState('');
+  const [converting, setConverting] = useState(false);
+  const [convertError, setConvertError] = useState('');
+  const [seconds, setSeconds] = useState(0);
+  const stopped = useRef(false);
 
   useEffect(() => {
     if (!filePath) return;
     let cancelled = false;
     mintLink(filePath, 'inline')
-      .then((r) => { if (!cancelled) setState(r); })
+      .then((r) => { if (!cancelled) setMinted(r); })
       .catch((e: unknown) => { if (!cancelled) setError(e instanceof Error ? e.message : 'Could not open this file'); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, [filePath]);
 
-  const download = () => {
+  /**
+   * Conversion is started and watched from here rather than being waited on
+   * inside one request: a 50 MB deck takes longer to convert than a reverse
+   * proxy will hold a connection open.
+   */
+  useEffect(() => {
+    if (!minted || minted.preview.mode !== 'convert') return;
+    stopped.current = false;
+    setConverting(true);
+
+    const statusUrl = `${API_URL}/ppt/preview-status?token=${encodeURIComponent(minted.token)}`;
+    const started = Date.now();
+    let timer: ReturnType<typeof setTimeout>;
+
+    const tick = async () => {
+      if (stopped.current) return;
+      setSeconds(Math.round((Date.now() - started) / 1000));
+      try {
+        const res = await fetch(statusUrl);
+        const data = await res.json();
+        if (stopped.current) return;
+        if (data.ready) {
+          setPdfUrl(absolute(`${API_URL}/ppt/preview?token=${encodeURIComponent(minted.token)}`));
+          setConverting(false);
+          return;
+        }
+        if (data.error) {
+          setConvertError(String(data.error));
+          setConverting(false);
+          return;
+        }
+      } catch {
+        // A single failed poll is not a failed conversion; keep watching.
+      }
+      // Six minutes is past the server's own conversion timeout.
+      if (Date.now() - started > 6 * 60 * 1000) {
+        setConvertError('The preview is taking too long. Download the file to open it instead.');
+        setConverting(false);
+        return;
+      }
+      timer = setTimeout(tick, 2000);
+    };
+
+    tick();
+    return () => { stopped.current = true; clearTimeout(timer); };
+  }, [minted]);
+
+  const download = useCallback(() => {
     mintLink(filePath, 'attachment')
       .then((r) => { window.location.href = r.url; })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : 'Could not download'));
-  };
+  }, [filePath]);
 
   if (!filePath) return <Shell name="No file" size={0}><p className="p-8 text-center text-sm text-red-600">No file was given.</p></Shell>;
   if (loading) return <Shell name={name} size={0}><p className="p-8 text-center text-sm text-slate-500">Opening…</p></Shell>;
-  if (error || !state) return <Shell name={name} size={0}><p className="p-8 text-center text-sm text-red-600">{error || 'Could not open this file'}</p></Shell>;
+  if (error || !minted) return <Shell name={name} size={0}><p className="p-8 text-center text-sm text-red-600">{error || 'Could not open this file'}</p></Shell>;
 
-  const { url, size } = state;
-  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\]|.*\.local)$/i.test(window.location.hostname);
-  const isOffice = OFFICE.includes(ext);
-  const officeTooBig = size > OFFICE_LIMIT;
+  const { url, size, preview } = minted;
 
   let body: React.ReactNode;
   if (IMAGE.includes(ext)) {
@@ -110,8 +190,18 @@ function Viewer() {
     body = <div className="p-10"><audio src={url} controls className="mx-auto w-full max-w-md" /></div>;
   } else if (ext === 'pdf' || TEXTY.includes(ext)) {
     body = <iframe src={url} title={name} className="h-full w-full border-0" />;
-  } else if (isOffice && !isLocal && !officeTooBig) {
-    // Microsoft fetches the file itself, so this only works on the live site.
+  } else if (pdfUrl) {
+    // The converted copy, rendered by the browser's own PDF viewer.
+    body = <iframe src={pdfUrl} title={name} className="h-full w-full border-0" />;
+  } else if (converting) {
+    body = <Converting seconds={seconds} />;
+  } else if (
+    OFFICE.includes(ext) &&
+    size <= OFFICE_LIMIT &&
+    !/^(localhost|127\.0\.0\.1|\[::1\]|.*\.local)$/i.test(window.location.hostname)
+  ) {
+    // Fallback for when the server cannot convert: Microsoft fetches the file
+    // itself, so this only works on the live site and only up to ~10 MB.
     body = (
       <iframe
         src={`https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}`}
@@ -124,11 +214,7 @@ function Viewer() {
     body = (
       <div className="mx-auto max-w-md p-10 text-center">
         <p className="text-sm leading-relaxed text-slate-600">
-          {isOffice && isLocal
-            ? 'PowerPoint and Word files are previewed by Microsoft’s online viewer, which fetches the file over the internet. That cannot reach localhost, so previewing will start working once the site is live.'
-            : isOffice && officeTooBig
-              ? `At ${formatBytes(size)} this is past the ~10 MB ceiling of Microsoft’s online viewer. Download it to open in PowerPoint.`
-              : 'This file type has no browser preview.'}
+          {convertError || preview.reason || 'This file type has no browser preview.'}
         </p>
         <button onClick={download} className="mt-5 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
           Download

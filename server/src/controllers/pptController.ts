@@ -6,6 +6,8 @@ import path from 'path';
 import jwt from 'jsonwebtoken';
 import { AuthRequest } from '../middleware/auth';
 import PptShare from '../models/PptShare';
+import { PPT_ROOT, safeResolve } from '../lib/pptPaths';
+import { previewPlan } from './pptPreview';
 
 /**
  * Presentation library served from the server's own disk.
@@ -13,22 +15,7 @@ import PptShare from '../models/PptShare';
  * Root is configurable so the same code works for a local checkout and for the
  * deployed box, where the library lives on a bigger volume.
  */
-export const PPT_ROOT = path.resolve(
-  process.env.PPT_ROOT || path.join(__dirname, '../../ppt-library')
-);
-
-/**
- * The root resolved through any symlinks. Compared against separately so that
- * pointing PPT_ROOT at a symlink (a mounted volume, /var on macOS) still works
- * while real escapes are still caught.
- */
-const REAL_ROOT = (() => {
-  try {
-    return fs.realpathSync(PPT_ROOT);
-  } catch {
-    return PPT_ROOT;
-  }
-})();
+export { PPT_ROOT, safeResolve } from '../lib/pptPaths';
 
 /** Every extension the library will show, grouped into the UI's sections. */
 const CATEGORIES: Record<string, string[]> = {
@@ -54,25 +41,6 @@ const HIDDEN = new Set(['.DS_Store', 'Thumbs.db', '.localized']);
 
 export function categoryOf(ext: string): string {
   return EXT_TO_CATEGORY.get(ext.replace('.', '').toLowerCase()) || 'other';
-}
-
-/**
- * Resolve a client-supplied relative path against PPT_ROOT, refusing anything
- * that escapes it. Checks the real path too, so a symlink inside the library
- * cannot be used to read the rest of the filesystem.
- */
-export function safeResolve(rel: string = ''): string {
-  const cleaned = String(rel).replace(/^[/\\]+/, '');
-  const target = path.resolve(PPT_ROOT, cleaned);
-  const within = (base: string, p: string) => {
-    const r = path.relative(base, p);
-    return r === '' || (!r.startsWith('..') && !path.isAbsolute(r));
-  };
-  if (!within(PPT_ROOT, target)) throw new Error('Path escapes the library root');
-  if (fs.existsSync(target) && !within(REAL_ROOT, fs.realpathSync(target))) {
-    throw new Error('Path escapes the library root');
-  }
-  return target;
 }
 
 /* ------------------------------------------------------------------ *
@@ -592,6 +560,9 @@ export const createLink = async (req: AuthRequest, res: Response) => {
       expiresInHours: 6,
       name: path.basename(target),
       size: fs.statSync(target).size,
+      // How the viewer should show this: in the browser as-is, after a
+      // server-side conversion to PDF, or not at all.
+      preview: previewPlan(relPath, fs.statSync(target).size),
     });
   } catch (err: any) {
     res.status(400).json({ success: false, error: err.message });

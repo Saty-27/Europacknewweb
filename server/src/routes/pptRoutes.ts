@@ -5,6 +5,7 @@ import fs from 'fs';
 import os from 'os';
 import { protect } from '../middleware/auth';
 import * as ppt from '../controllers/pptController';
+import * as preview from '../controllers/pptPreview';
 
 const router = express.Router();
 
@@ -83,6 +84,14 @@ router.get('/stats', ppt.libraryStats);
 // The share audit is admin-only: it names decks and who sent them.
 router.get('/shares', protect, ppt.listShares);
 router.post('/link', ppt.createLink);
+
+/**
+ * In-browser preview of Office files. The status call starts the conversion
+ * and says when it is done; the preview call streams the finished PDF inline.
+ * Both are authorised by the same signed link token as /file.
+ */
+router.get('/preview-status', preview.previewStatus);
+router.get('/preview', preview.streamPreview);
 
 router.post('/folder', protect, ppt.createFolder);
 router.delete('/item', protect, ppt.deleteItem);
