@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node dist/server.js",
     "dev": "nodemon",
-    "build": "tsc"
+    "build": "tsc",
+    "warm-previews": "node dist/scripts/warmPreviews.js"
   },
   "keywords": [],
   "author": "",

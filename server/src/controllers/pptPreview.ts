@@ -56,11 +56,13 @@ const CONVERT_TIMEOUT_MS = Math.max(
 
 /** Where finished PDFs live. Outside the library, so they never show up in a
  *  listing, a search or the storage quota. */
-const CACHE_DIR = process.env.PPT_PREVIEW_DIR || path.join(os.tmpdir(), 'europack-ppt-preview');
+const CACHE_DIR = process.env.PPT_PREVIEW_DIR || path.join(__dirname, '../../preview-cache');
 
-/** Total size the cache may reach before the oldest entries are dropped. */
+/** Total size the cache may reach before the oldest entries are dropped.
+ *  Converted PDFs run roughly a quarter the size of the deck they came from,
+ *  so the whole library fits well inside this. */
 const CACHE_LIMIT_BYTES = Math.max(
-  parseInt(process.env.PPT_PREVIEW_CACHE_BYTES || String(3 * 1024 * 1024 * 1024), 10) || 3 * 1024 * 1024 * 1024,
+  parseInt(process.env.PPT_PREVIEW_CACHE_BYTES || String(20 * 1024 * 1024 * 1024), 10) || 20 * 1024 * 1024 * 1024,
   100 * 1024 * 1024
 );
 
@@ -213,6 +215,10 @@ async function convert(target: string, key: string): Promise<void> {
         target,
       ], { stdio: ['ignore', 'pipe', 'pipe'] });
 
+      // This box runs a dozen other sites. A conversion must never be the
+      // reason one of them stutters, so it yields the CPU to everything else.
+      try { if (child.pid) os.setPriority(child.pid, 10); } catch { /* not permitted */ }
+
       let stderr = '';
       child.stderr?.on('data', (d) => { stderr += String(d).slice(0, 2000); });
 
@@ -242,6 +248,19 @@ async function convert(target: string, key: string): Promise<void> {
     release();
     try { fs.rmSync(work, { recursive: true, force: true }); } catch { /* scratch */ }
   }
+}
+
+/**
+ * Convert this file if it has not been converted already, and wait for it.
+ * The warm-up script uses this; a request never does, because a request
+ * cannot be held open for as long as a conversion takes.
+ */
+export async function ensurePreview(target: string): Promise<'cached' | 'converted'> {
+  const stat = fs.statSync(target);
+  const key = cacheKey(target, stat);
+  if (fs.existsSync(cachePath(key))) return 'cached';
+  await convert(target, key);
+  return 'converted';
 }
 
 /* ------------------------------------------------------------------ *
