@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Europack Library</string>
+    <string name="title_activity_main">Europack Library</string>
+    <string name="package_name">com.europackindia.library</string>
+    <string name="custom_url_scheme">com.europackindia.library</string>
+</resources>

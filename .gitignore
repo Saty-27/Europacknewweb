@@ -40,3 +40,6 @@ PPT-Combined/
 
 # Scratch output from a build check; never committed.
 .next-buildcheck/
+
+# split upload pieces — gigabytes of binary, never commit these
+ppt-chunks/

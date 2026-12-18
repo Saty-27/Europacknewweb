@@ -25,6 +25,17 @@ function absolute(u: string) {
   return /^https?:\/\//.test(u) ? u : `${window.location.origin}${u}`;
 }
 
+/**
+ * True inside the Android/iOS shell (see app/capacitor.config.ts), which marks
+ * its WebView's user agent. The shell catches a file the WebView will not
+ * render and opens it in the phone's own viewer on top of the app, so the
+ * redirect below never actually leaves this page there — and saying
+ * “Opening…” for ever would look stuck.
+ */
+function inShell() {
+  return typeof navigator !== 'undefined' && navigator.userAgent.includes('EuropackLibraryApp');
+}
+
 /** Module level, so it is not a dependency of any hook. */
 async function mintLink(filePath: string, disposition: 'inline' | 'attachment'): Promise<Minted> {
   const token = typeof window === 'undefined' ? '' : localStorage.getItem('adminToken') || '';
@@ -194,9 +205,23 @@ function Viewer() {
 
   let body: React.ReactNode;
   if (preview.mode === 'native' || pdfUrl) {
-    // The redirect above is already under way; this is only on screen for the
-    // moment it takes.
-    body = <p className="p-8 text-center text-sm text-slate-500">Opening…</p>;
+    body = inShell() ? (
+      <div className="mx-auto max-w-md p-10 text-center">
+        <p className="text-sm leading-relaxed text-slate-600">
+          Opened in the phone’s viewer. Close it to come back here.
+        </p>
+        <button
+          onClick={() => window.location.assign(pdfUrl || url)}
+          className="mt-5 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+        >
+          Open again
+        </button>
+      </div>
+    ) : (
+      // The redirect above is already under way; this is only on screen for the
+      // moment it takes.
+      <p className="p-8 text-center text-sm text-slate-500">Opening…</p>
+    );
   } else if (converting) {
     body = <Converting seconds={seconds} />;
   } else if (
