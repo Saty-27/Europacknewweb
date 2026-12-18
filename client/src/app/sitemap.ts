@@ -259,6 +259,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/transformer-bushing-packing',
     '/vci-packing',
     '/hazardous-cargo-packing',
+    '/steel-coil-packing',
+    '/gearbox-packing',
+    '/earth-moving-equipment-packing',
+    '/thermal-and-esd-covers',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
