@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import NewHomepageClient from './HomepageClient';
-import StructuredData from '../../components/public/StructuredData';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://europackindia.com/' },
@@ -14,28 +13,25 @@ export const metadata: Metadata = {
   }
 };
 
-const orgData = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Europack",
-  "url": "https://europackindia.com",
-  "logo": "https://europackindia.com/images/logo/logo.png",
-  "contactPoint": { "@type": "ContactPoint", "telephone": "+91-98190-30303", "contactType": "customer service" }
-};
-
-const websiteData = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Europack",
-  "url": "https://europackindia.com",
-  "potentialAction": { "@type": "SearchAction", "target": "https://europackindia.com/products?q={search_term_string}", "query-input": "required name=search_term_string" }
-};
+/*
+ * The Organization and WebSite nodes that used to be declared here are gone,
+ * not moved. `layout.tsx` already emits both inside a proper `@graph`, with
+ * `@id`s (`#organization`, `#website`, `#localbusiness`), the logo as an
+ * ImageObject, the LinkedIn `sameAs`, the postal address and all four factory
+ * locations.
+ *
+ * These two had no `@id`, so Google could not reconcile them with that graph
+ * and read them as separate, competing entities — on the one page that matters
+ * most for working out who this business is. Worse, the duplicate Organization
+ * carried a different phone number (+91-98190-30303) from the one in the graph
+ * (+91-9820090775), which appears nowhere else in the codebase. A homepage that
+ * states two phone numbers for the same company undermines exactly the NAP
+ * consistency the Mumbai local pack is decided on.
+ */
 
 export default function Home() {
   return (
     <>
-      <StructuredData data={orgData} />
-      <StructuredData data={websiteData} />
       <NewHomepageClient />
     </>
   );

@@ -46,7 +46,7 @@ const AREA_SERVED = [
 const FAQ = [
   {
     q: 'Do you have a plant in Pune?',
-    a: 'No. We manufacture at Bhiwandi and Vadodara, and Pune is served from Bhiwandi, about 150 km away on the Expressway. For repeat programmes that distance matters less than it looks, because the packaging is made to a fixed specification in batches and delivered to a schedule rather than mixed and cut per order. Where an item has to be crated at your plant, our crew travels.',
+    a: 'No. We manufacture at Mumbai, Bhiwandi, Vadodara and Jamshedpur, and Pune is served from Bhiwandi, about 150 km away on the Expressway. For repeat programmes that distance matters less than it looks, because the packaging is made to a fixed specification in batches and delivered to a schedule rather than mixed and cut per order. Where an item has to be crated at your plant, our crew travels.',
   },
   {
     q: 'Our customer has its own packing standard. Can you build to it?',

@@ -42,7 +42,7 @@ const AREA_SERVED = ['Nashik', 'Satpur', 'Ambad', 'Sinnar', 'Igatpuri', 'Dindori
 const FAQ = [
   {
     q: 'Does Europack have a factory in Nashik?',
-    a: 'No, and it is worth being straight about that. Our plants are at Bhiwandi and Vadodara, and Nashik is served from Bhiwandi. That is less of a disadvantage than it sounds: Bhiwandi sits on the road your cargo already takes to JNPT, so packing at Bhiwandi happens on the route rather than as a detour. Where the job has to be done at your plant, our crews travel to Nashik and pack on site.',
+    a: 'No, and it is worth being straight about that. Our factories are at Mumbai, Bhiwandi, Vadodara and Jamshedpur, and Nashik is served from Bhiwandi. That is less of a disadvantage than it sounds: Bhiwandi sits on the road your cargo already takes to JNPT, so packing at Bhiwandi happens on the route rather than as a detour. Where the job has to be done at your plant, our crews travel to Nashik and pack on site.',
   },
   {
     q: 'How far is Nashik from JNPT, and does that change the packing?',
