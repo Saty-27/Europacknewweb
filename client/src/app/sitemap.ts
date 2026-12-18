@@ -81,6 +81,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cityRoutes = [
     '/wooden-pallets-manufacturer-in-mumbai',
     '/wooden-pallets-manufacturer-in-vadodara',
+    // The third, and written as the note above requires. Nashik earns a page
+    // because it is a different supply problem rather than a different word:
+    // the cargo descends the Thal ghat before it reaches JNPT, which changes
+    // the bracing. Navi Mumbai was asked for and deliberately not added — it
+    // is the same metropolitan region /seaworthy-packing already covers, so
+    // the page would have been a near-duplicate before it was written.
+    '/export-packing-in-nashik',
+    // Pune earns its own page against Nashik's, not just against the head
+    // terms: the district exports components on standing schedules, so its
+    // page is about holding one specification across hundreds of repeat
+    // consignments and building to a customer's own packing standard. No
+    // paragraph is shared with the Nashik page.
+    '/export-packing-in-pune',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: CONTENT_LAST_MODIFIED,

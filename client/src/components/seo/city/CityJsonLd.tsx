@@ -79,7 +79,16 @@ interface CityJsonLdBase {
  */
 export type CityJsonLdProps =
   | (CityJsonLdBase & { mode: 'office'; office: OfficeKey })
-  | (CityJsonLdBase & { mode: 'serviceArea' });
+  | (CityJsonLdBase & {
+      mode: 'serviceArea';
+      /**
+       * What the service actually is. Defaults to pallet supply, which was the
+       * only thing this shape was written for; a page about export packing or
+       * seaworthy packing has to say so, or the Service node describes the
+       * wrong business.
+       */
+      serviceType?: string;
+    });
 
 /** The registered office, and the provider on any serviceArea page. */
 const HEAD_OFFICE = OFFICES.mumbai;
@@ -126,7 +135,7 @@ export default function CityJsonLd(props: CityJsonLdProps) {
           '@id': `${url}#service`,
           name,
           description,
-          serviceType: 'Wooden pallet manufacturing and supply',
+          serviceType: props.serviceType ?? 'Wooden pallet manufacturing and supply',
           url,
           image: `${SITE}${image}`,
           areaServed: places,
