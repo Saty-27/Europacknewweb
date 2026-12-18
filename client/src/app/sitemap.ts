@@ -263,6 +263,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/gearbox-packing',
     '/earth-moving-equipment-packing',
     '/thermal-and-esd-covers',
+    '/odc-packing',
+    '/steam-turbine-packing',
+    '/generator-stator-rotor-packing',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
