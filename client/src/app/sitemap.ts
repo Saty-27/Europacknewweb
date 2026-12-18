@@ -257,6 +257,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // recreate thin content under a different name.
   const caseStudyRoutes = [
     '/transformer-bushing-packing',
+    '/vci-packing',
+    '/hazardous-cargo-packing',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
