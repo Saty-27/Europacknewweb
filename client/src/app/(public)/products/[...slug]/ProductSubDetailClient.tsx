@@ -524,103 +524,54 @@ export default function ProductSubDetailClient({
         </section>
 
         {/* ══════════════════════════════════════
-            SECTION 14: CUSTOMIZATION OPTIONS
+            SECTION 14: ENQUIRY
+
+            Four sections used to sit here — Customization Options, Industry
+            Applications, Packaging & Delivery, and Why Choose Europack — and
+            all four rendered byte-identical text on every catalog page. Eight
+            customisation bullets, six sector tiles, three delivery cards and
+            four company claims: around 300 words of body copy that said the
+            same thing whether the page was about a paper pallet or a plywood
+            box. Measured against the live site, that boilerplate was most of
+            what made these pages 30-35% verbatim duplicates of each other,
+            where the competitor outranking us sits at 15-24% and repeats only
+            its letterhead.
+
+            The claims themselves were not wrong, they were just in the wrong
+            place: company-level facts belong on the company pages, said once,
+            where they can carry real weight. What stays here is the enquiry
+            action, which is chrome a buyer expects rather than content
+            pretending to be unique.
         ══════════════════════════════════════ */}
         <section className="mb-16">
-          <SectionHeading label="Tailored to You" title="Customization Options" />
           <div className="bg-slate-900 rounded-[32px] p-10 relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-orange-600/10 to-transparent" />
-            <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {content.customizationOptions.map((opt, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <div className="w-6 h-6 rounded-full bg-[#FF6600]/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check size={12} className="text-[#FF6600]" strokeWidth={3} />
-                  </div>
-                  <span className="text-sm text-slate-300 leading-relaxed">{opt}</span>
-                </div>
-              ))}
-            </div>
-            <div className="relative mt-8 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4">
-              <button onClick={openEnquiryModal} className="px-8 py-4 bg-[#FF6600] text-white rounded-xl font-black uppercase tracking-widest text-xs hover:bg-[#CC5200] transition-all">
-                Request Custom Configuration
-              </button>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"
-                className="px-8 py-4 bg-[#25D366] text-white rounded-xl font-black uppercase tracking-widest text-xs hover:bg-[#1DA851] transition-all no-underline text-center">
-                WhatsApp Specs
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* ══════════════════════════════════════
-            SECTION 15: INDUSTRY APPLICATIONS
-        ══════════════════════════════════════ */}
-        <section className="mb-16">
-          <SectionHeading label="Sectors We Serve" title="Industry Applications" />
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {[
-              { icon: 'Factory', label: 'Heavy Engineering' },
-              { icon: 'Truck', label: 'Automotive' },
-              { icon: 'HeartPulse', label: 'Pharma' },
-              { icon: 'FlaskConical', label: 'Chemical' },
-              { icon: 'HardHat', label: 'Defense' },
-              { icon: 'Package', label: 'FMCG' },
-            ].map((ind, i) => (
-              <div key={i} className="bg-slate-50 border border-slate-100 rounded-2xl p-5 text-center hover:shadow-md hover:border-orange-100 transition-all group">
-                <div className="w-11 h-11 rounded-xl bg-white flex items-center justify-center text-[#FF6600] mx-auto mb-3 shadow-sm group-hover:bg-[#FF6600] group-hover:text-white transition-all">
-                  <DynIcon name={ind.icon} size={20} />
-                </div>
-                <p className="text-[10px] font-black text-slate-600 uppercase tracking-wide">{ind.label}</p>
+            <div className="relative">
+              <h2 className="text-2xl lg:text-3xl font-black text-white tracking-tighter">
+                Tell us what you are shipping
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
+                Dimensions, weight, how it is lifted and where it is going. We come back with a
+                specification and a landed price, usually within one business day.
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                <button onClick={openEnquiryModal} className="px-8 py-4 bg-[#FF6600] text-white rounded-xl font-black uppercase tracking-widest text-xs hover:bg-[#CC5200] transition-all">
+                  Request a Quote
+                </button>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"
+                  className="px-8 py-4 bg-[#25D366] text-white rounded-xl font-black uppercase tracking-widest text-xs hover:bg-[#1DA851] transition-all no-underline text-center">
+                  WhatsApp Specs
+                </a>
               </div>
-            ))}
+              <p className="relative mt-8 pt-8 border-t border-white/10 text-xs leading-relaxed text-slate-400">
+                Certifications, plant locations and delivery coverage are set out on{' '}
+                <Link href="/about" className="text-white underline underline-offset-2 hover:text-[#FF6600]">about Europack</Link>
+                {' '}and{' '}
+                <Link href="/contact" className="text-white underline underline-offset-2 hover:text-[#FF6600]">contact</Link>.
+              </p>
+            </div>
           </div>
         </section>
-
-
-        {/* ══════════════════════════════════════
-            SECTION 17: PACKAGING & LOGISTICS
-        ══════════════════════════════════════ */}
-        <section className="mb-16">
-          <SectionHeading label="Logistics & Supply" title="Packaging & Delivery Information" />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {content.deliveryInfo.map((d, i) => {
-              const icons = [Package, Truck, Globe];
-              const Icon = icons[i % 3];
-              return (
-                <div key={i} className="bg-[#1A1F2C] rounded-2xl p-7 text-white group hover:bg-[#FF6600] transition-colors duration-500">
-                  <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-[#FF6600] group-hover:text-white mb-5 transition-colors">
-                    <Icon size={22} />
-                  </div>
-                  <h3 className="text-sm font-black uppercase tracking-wide mb-2">{d.title}</h3>
-                  <p className="text-xs text-white/70 leading-relaxed group-hover:text-white/90 transition-colors">{d.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ══════════════════════════════════════
-            SECTION 18: WHY CHOOSE EUROPACK
-        ══════════════════════════════════════ */}
-        <section className="mb-16 bg-slate-50 rounded-[40px] p-10 lg:p-14 border border-slate-100">
-          <SectionHeading label="Our Edge" title="Why Choose Europack" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {content.whyEuropack.map((w, i) => {
-              const icons = [Award, Shield, Wrench, Zap];
-              const Icon = icons[i % 4];
-              return (
-                <div key={i} className="bg-white rounded-2xl p-7 border border-slate-100 shadow-sm hover:shadow-xl hover:border-orange-100 transition-all group">
-                  <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-[#FF6600] mb-4 group-hover:bg-[#FF6600] group-hover:text-white transition-all">
-                    <Icon size={20} />
-                  </div>
-                  <h3 className="text-sm font-black text-slate-900 mb-2 uppercase tracking-wide">{w.title}</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">{w.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
 
         {/* ══════════════════════════════════════
             SECTION 19b: WHERE THIS SITS IN THE RANGE

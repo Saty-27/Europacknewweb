@@ -19,11 +19,8 @@ export interface GeneratedProductContent {
   technicalDetails: { key: string; value: string }[];
   manufacturingSteps: { step: string; title: string; desc: string }[];
   qualityStandards: { title: string; desc: string }[];
-  customizationOptions: string[];
   comparison: { feature: string; thisProduct: string; alternative: string; thisBetter: boolean }[];
   comparisonLabel: string;
-  whyEuropack: { title: string; desc: string }[];
-  deliveryInfo: { title: string; desc: string }[];
   seoContent: string;
   faq: { q: string; a: string }[];
   /** Only set where a real, attributable outcome exists. Never generated. */
@@ -374,31 +371,15 @@ Before anything is cut, our engineers check the design against forklift entry, c
   const manufacturingSteps = mfgBank[category.id] || defaultMfg;
 
   // ── QUALITY STANDARDS ──
-  const qualityStandards = meta.certifications.map((cert, i) => ({
+  // Just the certifications this product actually carries. The descriptions
+  // used to be three filler sentences rotated by index — "ensuring full
+  // compliance at every global shipping checkpoint" and so on — which said
+  // nothing a buyer could act on and read the same on all 115 pages. An
+  // ISO 9001 card was appended to every page on top of that.
+  const qualityStandards = meta.certifications.map((cert) => ({
     title: cert,
-    desc: [
-      `All ${productName.toLowerCase()} are manufactured and certified under ${cert} standards, ensuring full compliance at every global shipping checkpoint.`,
-      `Our ${cert} registration and compliance documentation is provided with every shipment, supporting seamless customs clearance.`,
-      `The ${cert} standard ensures our ${productName.toLowerCase()} meet the highest quality benchmark in the international packaging industry.`,
-    ][i % 3],
+    desc: `Certified to ${cert}. The compliance paperwork goes out with the shipment.`,
   }));
-
-  qualityStandards.push({
-    title: 'ISO 9001:2015 Production',
-    desc: 'Our entire manufacturing process operates under ISO 9001:2015 certified quality management — ensuring consistent product quality across every batch.',
-  });
-
-  // ── CUSTOMIZATION ──
-  const customizationOptions = [
-    `Custom dimensions (length × width × height) to match your specific cargo footprint`,
-    `Load capacity engineering — from light-duty to heavy ODC multi-ton configurations`,
-    `Material upgrades — premium grades, higher density, or specialty composites`,
-    `Surface treatment options — special coatings, markings, or compliance stamps`,
-    `Custom labeling, stenciling, and barcode marking for inventory tracking`,
-    `Color coding options for product differentiation in multi-SKU warehouses`,
-    `Special entry configurations (2-way, 4-way, ramp, or crane-ready designs)`,
-    `Combined packaging systems — integrated with VCI, desiccant, or stretch wrap`,
-  ];
 
   // ── COMPARISON ──
   const comparisonBase = [
@@ -408,21 +389,6 @@ Before anything is cut, our engineers check the design against forklift entry, c
     { feature: 'Lead Time', thisProduct: '3–10 Working Days', alternative: '15–30 Days', thisBetter: true },
     { feature: 'Pan-India Delivery', thisProduct: 'Yes — All Major Cities', alternative: 'Selective Coverage', thisBetter: true },
     { feature: 'Technical Support', thisProduct: 'Free Engineering Consultation', alternative: 'None Included', thisBetter: true },
-  ];
-
-  // ── WHY EUROPACK ──
-  const whyEuropack = [
-    { title: '33+ Years of Expertise', desc: 'Three decades of industrial packaging engineering for India\'s most demanding export sectors — from turbines to pharmaceuticals.' },
-    { title: '3000+ Active Clients', desc: 'Trusted by Fortune 500 OEMs, EPC contractors, logistics companies, and mid-scale exporters across India and globally.' },
-    { title: 'Across Pan India', desc: 'Strategic production facilities ensure fast lead times and seamless pan-India coverage without delays.' },
-    { title: '100% Quality Guarantee', desc: 'Every shipment backed by ISO 9001:2015 certified QC processes and full compliance documentation including test reports.' },
-  ];
-
-  // ── DELIVERY INFO ──
-  const deliveryInfo = [
-    { title: 'Bulk Supply Available', desc: 'We handle high-volume orders for manufacturing plants, freight forwarders, and large-scale exporters with competitive volume pricing.' },
-    { title: 'Pan-India Factory Delivery', desc: 'Door delivery to your factory or warehouse across all major industrial zones — Mumbai, Pune, Chennai, Jamshedpur, Vadodara, Ahmedabad.' },
-    { title: 'Direct Port Dispatch', desc: 'Coordinated delivery to JNPT, Mundra, Chennai, Vizag, and Kolkata ports, working directly with your CHA/freight forwarder.' },
   ];
 
   // ── CLOSING PROSE ──
@@ -514,9 +480,9 @@ The specification is the part worth getting right. ${meta.certifications[0]} com
 
   return {
     metaTitle, metaDescription, h1, h1Sub, intro, overview, keyFeatures, applications,
-    specs, technicalDetails, manufacturingSteps, qualityStandards, customizationOptions,
-    comparison: comparisonBase, comparisonLabel: meta.comparisonAlt, whyEuropack,
-    deliveryInfo, seoContent, faq, images,
+    specs, technicalDetails, manufacturingSteps, qualityStandards,
+    comparison: comparisonBase, comparisonLabel: meta.comparisonAlt,
+    seoContent, faq, images,
   };
 }
 
