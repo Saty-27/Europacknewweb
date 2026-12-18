@@ -266,6 +266,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/odc-packing',
     '/steam-turbine-packing',
     '/generator-stator-rotor-packing',
+    '/drum-and-barrel-palletization',
+    '/returnable-packaging',
+    '/screen-and-panel-packing',
+    '/spindle-and-shaft-packing',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
