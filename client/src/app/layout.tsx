@@ -17,7 +17,11 @@ const geistMono = Geist_Mono({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  let googleVerification = 'F5nSikuoKput_ywJswJk3Mz6kOyEVGZxD6KrQCNmMP8';
+  // The token of the Search Console property as of December 2026. The CMS
+  // field below overrides it when set; it is empty today, so this is what
+  // actually ships. The previous token belonged to a property that was
+  // deleted, which made it verify nothing.
+  let googleVerification = 'AJB51Zt0wma1_RXMUgLWHDFnFQadoZ9mYC58FAs0obo';
   let yahooVerification = '';
   let bingVerification = '';
 
