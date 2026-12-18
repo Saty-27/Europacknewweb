@@ -249,10 +249,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
 
+  // Written up from the job decks in the presentation library. Each one is a
+  // real project documented photograph by photograph, so the content is
+  // genuinely ours — the opposite of the generated pages this site removed.
+  // One page per job, not one per slide: the decks average a couple of hundred
+  // words of captions, and splitting those across three or four pages would
+  // recreate thin content under a different name.
+  const caseStudyRoutes = [
+    '/transformer-bushing-packing',
+  ].map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }))
+
   const routes = [
     ...staticRoutes,
     ...industrialPalletsRoute,
-    ...ispm15PalletsRoute, 
+    ...ispm15PalletsRoute,
+    ...caseStudyRoutes, 
     ...cityRoutes,
     ...serviceRoutes,
     ...flatSeoRoutes,
