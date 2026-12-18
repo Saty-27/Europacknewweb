@@ -189,7 +189,11 @@ export default function IndustrialPalletsPage() {
             <ul className="space-y-3 text-slate-700 leading-relaxed mb-4">
               <li>
                 <strong className="text-slate-900">Is it leaving the country?</strong> If the pallet is
-                solid wood, it needs ISPM-15 heat treatment and an IPPC stamp. If that is a problem — a
+                solid wood, it needs{' '}
+                <Link href="/ispm-15-pallets" className="font-semibold text-[#FF6600] hover:underline">
+                  ISPM-15 heat treatment and an IPPC stamp
+                </Link>
+                . If that is a problem — a
                 tight sailing date, a customer who refuses stamped timber — plywood, pressed wood, plastic
                 and paper all sit outside the requirement.
               </li>

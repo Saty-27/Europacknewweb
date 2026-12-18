@@ -176,6 +176,7 @@ export const complianceGuides: ComplianceGuide[] = [
       },
     ],
     related: [
+      { path: '/ispm-15-pallets', label: 'ISPM-15 pallets — heat treated & stamped' },
       { path: '/heat-treatment-vs-fumigation', label: 'Heat treatment vs fumigation' },
       { path: '/what-is-a-fumigation-certificate', label: 'What is a fumigation certificate?' },
       { path: '/services/fumigation', label: 'Heat treatment & fumigation service' },
@@ -275,6 +276,7 @@ export const complianceGuides: ComplianceGuide[] = [
       },
     ],
     related: [
+      { path: '/ispm-15-pallets', label: 'ISPM-15 pallets — heat treated & stamped' },
       { path: '/ispm-15-certification', label: 'ISPM-15 certification explained' },
       { path: '/what-is-a-fumigation-certificate', label: 'What is a fumigation certificate?' },
       { path: '/services/fumigation', label: 'Heat treatment & fumigation service' },
@@ -372,6 +374,7 @@ export const complianceGuides: ComplianceGuide[] = [
     ],
     related: [
       { path: '/ispm-15-certification', label: 'ISPM-15 certification explained' },
+      { path: '/ispm-15-pallets', label: 'ISPM-15 pallets — heat treated & stamped' },
       { path: '/heat-treatment-vs-fumigation', label: 'Heat treatment vs fumigation' },
       { path: '/wooden-boxes', label: 'Wooden boxes and crates' },
       { path: '/seaworthy-packing', label: 'Seaworthy packing' },

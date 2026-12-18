@@ -223,9 +223,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
 
+  // The commercial page for the ISPM-15 search. The two explainers
+  // (/ispm-15-certification, /heat-treatment-vs-fumigation) own the
+  // informational query; this one is where a buyer sourcing compliant pallets
+  // lands, so it carries the same priority as the other head-term pages.
+  const ispm15PalletsRoute = [
+    {
+      url: `${baseUrl}/ispm-15-pallets`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+  ]
+
   const routes = [
     ...staticRoutes,
-    ...industrialPalletsRoute, 
+    ...industrialPalletsRoute,
+    ...ispm15PalletsRoute, 
     ...cityRoutes,
     ...serviceRoutes,
     ...flatSeoRoutes,
