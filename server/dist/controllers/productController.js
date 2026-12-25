@@ -71,6 +71,19 @@ const updateProduct = async (req, res) => {
                 .replace(/[\s_-]+/g, '-')
                 .replace(/^-+|-+$/g, '');
         }
+        // A catalogue row's slug is its identity: it is how the overlay finds the
+        // matching product in productsData.ts, and how the startup seeder decides
+        // the row already exists. Renaming it would quietly do two bad things at
+        // once — the edits would stop reaching the page, and the seeder would
+        // insert a fresh row under the original slug on the next restart, leaving
+        // two rows for one product. Other fields stay fully editable.
+        const existing = await Product_1.default.findById(req.params.id).lean();
+        if (existing && existing.source === 'catalog' && productData.slug && productData.slug !== existing.slug) {
+            return res.status(400).json({
+                success: false,
+                error: 'The web address of a catalogue product cannot be changed here — it is what links this record to its page. Everything else can be edited.',
+            });
+        }
         const product = await Product_1.default.findByIdAndUpdate(req.params.id, productData, { new: true, runValidators: true });
         if (!product)
             return res.status(404).json({ success: false, error: 'Product not found' });
@@ -84,9 +97,31 @@ const updateProduct = async (req, res) => {
 exports.updateProduct = updateProduct;
 const deleteProduct = async (req, res) => {
     try {
-        const product = await Product_1.default.findByIdAndDelete(req.params.id);
-        if (!product)
+        const existing = await Product_1.default.findById(req.params.id);
+        if (!existing)
             return res.status(404).json({ success: false, error: 'Product not found' });
+        // A catalogue row is RETIRED, not destroyed.
+        //
+        // Two reasons. Destroying it would not stick: the startup seeder upserts
+        // the catalogue from the file, so the row — and the product — would
+        // silently reappear on the next restart. And the product's page is
+        // generated from the file regardless, so deleting the row could never
+        // have removed the page; it would only have thrown away the admin's
+        // edits. Retiring drops it from the catalogue listing and the sitemap
+        // and deindexes its page, while the URL keeps answering for anyone
+        // holding a link.
+        if (existing.source === 'catalog') {
+            existing.active = false;
+            await existing.save();
+            productCache.flushAll();
+            return res.status(200).json({
+                success: true,
+                retired: true,
+                message: 'Product retired: hidden from the catalogue and the sitemap, and deindexed. Its page still opens for anyone holding the link.',
+                data: existing,
+            });
+        }
+        await Product_1.default.findByIdAndDelete(req.params.id);
         productCache.flushAll(); // Clear cache on delete
         res.status(200).json({ success: true, data: {} });
     }

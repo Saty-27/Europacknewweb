@@ -36,10 +36,16 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const mongoose_1 = __importStar(require("mongoose"));
 const ProductSchema = new mongoose_1.Schema({
     title: { type: String, required: true },
+    source: { type: String, enum: ['catalog', 'cms'], default: 'cms', index: true },
+    subCategory: { type: String, default: '' },
+    seoTitle: { type: String, default: '' },
+    h1: { type: String, default: '' },
+    subTitle: { type: String, default: '' },
+    specTable: [{ key: { type: String }, value: { type: String } }],
     slug: { type: String, required: true, unique: true },
-    description: { type: String, required: true },
+    description: { type: String, default: '' },
     content: { type: String },
-    image: { type: String, required: true },
+    image: { type: String, default: '' },
     gallery: { type: [String], default: [] },
     category: {
         type: String,

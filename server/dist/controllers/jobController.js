@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.updateJobSettings = exports.getJobSettings = exports.deleteJob = exports.updateJob = exports.createJob = exports.getJobById = exports.getAllJobs = void 0;
+exports.updateJobSettings = exports.getJobSettings = exports.deleteJob = exports.updateJob = exports.createJob = exports.getJobBySlug = exports.getJobById = exports.getAllJobs = void 0;
 const Job_1 = __importDefault(require("../models/Job"));
 const JobSettings_1 = __importDefault(require("../models/JobSettings"));
 // --- Job Controllers --- //
@@ -37,6 +37,22 @@ const getJobById = async (req, res) => {
     }
 };
 exports.getJobById = getJobById;
+const getJobBySlug = async (req, res) => {
+    try {
+        // Public endpoint, so it only ever serves an active role. A deactivated or
+        // deleted job must 404 so the page disappears from the site and the sitemap
+        // together, rather than lingering on a URL nothing links to.
+        const job = await Job_1.default.findOne({ slug: req.params.slug, active: true });
+        if (!job) {
+            return res.status(404).json({ success: false, error: 'Job not found' });
+        }
+        res.status(200).json({ success: true, job });
+    }
+    catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+};
+exports.getJobBySlug = getJobBySlug;
 const createJob = async (req, res) => {
     try {
         const job = await Job_1.default.create(req.body);
