@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
    Phone, Mail, Menu, X, ArrowRight, ChevronDown, Search, Globe, 
    Box, ShieldCheck, Activity, Users, Settings, Quote, Video, Layout, FileDown,
-  ArrowUpRight
+  ArrowUpRight, FileText
 } from 'lucide-react';
 import { useModal } from '../../context/ModalContext';
 import { productsData } from '../../constants/productsData';
@@ -38,6 +38,9 @@ const navItems = [
     href: '/blog',
     children: [
       { name: 'Knowledge Blog', href: '/blog', icon: <Mail size={18} /> },
+      // Eleven finished case studies were reachable only via sitemap.xml
+      // until this link existed.
+      { name: 'Case Studies', href: '/case-studies', icon: <FileText size={18} /> },
       { name: 'Project Gallery', href: '/gallery', icon: <Search size={18} /> },
       { name: 'Video Tours', href: '/videos', icon: <Video size={18} /> },
     ]
