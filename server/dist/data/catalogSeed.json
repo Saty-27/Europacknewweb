@@ -1,0 +1,3508 @@
+[
+    {
+        "source": "catalog",
+        "slug": "euro-pallets",
+        "title": "Euro Pallets",
+        "subTitle": "800 × 1200 mm Standard",
+        "description": "800 × 1200 mm Standard",
+        "content": "",
+        "image": "/images/products/user_wooden_pallet.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Standard Pallets",
+        "features": [
+            "ISPM-15 Heat Treated",
+            "Load: 1500kg Dynamic",
+            "EPAL Certified",
+            "Standardized Dimensions",
+            "Four-Way Entry"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "dimensions",
+                "value": "1200 × 800 mm"
+            },
+            {
+                "key": "entryType",
+                "value": "Four-way entry"
+            },
+            {
+                "key": "timber",
+                "value": "Heat-treated pine / hardwood"
+            },
+            {
+                "key": "dynamicLoad",
+                "value": "1,500 kg"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "EPAL certified · ISPM-15 / IPPC"
+            },
+            {
+                "key": "applications",
+                "value": "Standardised export and warehouse unitisation"
+            }
+        ],
+        "seoTitle": "Euro Pallet (1200×800mm) — EPAL Size & Specs",
+        "h1": "Euro Pallet — 1200 × 800 mm",
+        "active": true,
+        "isFeatured": false,
+        "order": 0
+    },
+    {
+        "source": "catalog",
+        "slug": "two-way-pallet",
+        "title": "Two Way Pallets",
+        "subTitle": "Heavy Load Longitudinal",
+        "description": "Heavy Load Longitudinal",
+        "content": "",
+        "image": "/images/products/two-way-pallets.jpeg",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Standard Pallets",
+        "features": [
+            "Dual Loading Direction",
+            "High Static Support",
+            "Pine or Hardwood",
+            "Custom Load Specs",
+            "Ideal for Racking"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "entryType",
+                "value": "Two-way entry (longitudinal, dual loading direction)"
+            },
+            {
+                "key": "timber",
+                "value": "Pine or hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "ISPM-15 / IPPC · ISO 9001:2015 · BIS IS:1276"
+            },
+            {
+                "key": "applications",
+                "value": "Warehouse racking and high static-load storage"
+            }
+        ],
+        "seoTitle": "Two-Way Entry Pallets — Sizes & Load Capacity",
+        "h1": "Two-Way Entry Pallets — Heavy Load Longitudinal",
+        "active": true,
+        "isFeatured": false,
+        "order": 1
+    },
+    {
+        "source": "catalog",
+        "slug": "four-way-pallet",
+        "title": "Four Way Pallets",
+        "subTitle": "Four-Way Forklift Entry",
+        "description": "Four-Way Forklift Entry",
+        "content": "",
+        "image": "/images/products/four-way-pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Standard Pallets",
+        "features": [
+            "All-Side Forklift Entry",
+            "Maximized Storage Flow",
+            "Pine / Rubberwood",
+            "Reinforced Block Design",
+            "Export Ready"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "entryType",
+                "value": "Four-way entry (forklift access on all four sides)"
+            },
+            {
+                "key": "construction",
+                "value": "Reinforced block design"
+            },
+            {
+                "key": "timber",
+                "value": "Pine / rubberwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "ISPM-15 / IPPC · ISO 9001:2015 · BIS IS:1276"
+            },
+            {
+                "key": "applications",
+                "value": "Export cargo and high-turnover warehouse flow"
+            }
+        ],
+        "seoTitle": "Four-Way Entry Pallets — Sizes & Load Capacity",
+        "h1": "Four-Way Entry Pallets — All-Side Forklift Entry",
+        "active": true,
+        "isFeatured": false,
+        "order": 2
+    },
+    {
+        "source": "catalog",
+        "slug": "hardwood-pallet",
+        "title": "Hardwood Pallets",
+        "subTitle": "Maximum Structural Strength",
+        "description": "Maximum Structural Strength",
+        "content": "",
+        "image": "/images/products/hardwood-pallets.jpg",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Standard Pallets",
+        "features": [
+            "Dense Jungle Wood",
+            "Heavy Machinery Grade",
+            "Extreme Durability",
+            "Screw-Nail Fastened",
+            "Low Moisture Content"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "construction",
+                "value": "Screw-nail fastened"
+            },
+            {
+                "key": "timber",
+                "value": "Dense jungle wood (hardwood)"
+            },
+            {
+                "key": "moistureContent",
+                "value": "Low moisture content"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "ISPM-15 / IPPC · ISO 9001:2015 · BIS IS:1276"
+            },
+            {
+                "key": "applications",
+                "value": "Heavy machinery and capital equipment"
+            }
+        ],
+        "seoTitle": "Hardwood Pallets — Heavy Duty, High Load",
+        "h1": "Hardwood Pallets — Maximum Structural Strength",
+        "active": true,
+        "isFeatured": false,
+        "order": 3
+    },
+    {
+        "source": "catalog",
+        "slug": "cp1",
+        "title": "CP1 Pallet",
+        "subTitle": "1000 × 1200 mm",
+        "description": "1000 × 1200 mm",
+        "content": "",
+        "image": "/images/products/user_cp1_pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Chemical Pallets (CP Series)",
+        "features": [
+            "Chemical Industry Standard",
+            "Peripheral Deck",
+            "Safe for Bagged Goods",
+            "ISPM-15 Compliant",
+            "Stackable Design"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "dimensions",
+                "value": "1000 × 1200 mm"
+            },
+            {
+                "key": "construction",
+                "value": "Peripheral deck, stackable"
+            },
+            {
+                "key": "timber",
+                "value": "Heat-treated pine / hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "CP series (chemical industry standard) · ISPM-15 / IPPC"
+            },
+            {
+                "key": "applications",
+                "value": "Bagged chemical goods"
+            }
+        ],
+        "seoTitle": "CP1 Pallet (1000×1200mm) — Size & Specs",
+        "h1": "CP1 Pallet — 1000 × 1200 mm",
+        "active": true,
+        "isFeatured": false,
+        "order": 4
+    },
+    {
+        "source": "catalog",
+        "slug": "cp2",
+        "title": "CP2 Pallet",
+        "subTitle": "800 × 1200 mm",
+        "description": "800 × 1200 mm",
+        "content": "",
+        "image": "/images/products/user_cp2_pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Chemical Pallets (CP Series)",
+        "features": [
+            "Euro Standard Size",
+            "Euro-Pallet Variant",
+            "Robust Construction",
+            "Safe Cargo Transit",
+            "Industry Certified"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "dimensions",
+                "value": "800 × 1200 mm"
+            },
+            {
+                "key": "construction",
+                "value": "Euro-pallet variant, robust construction"
+            },
+            {
+                "key": "timber",
+                "value": "Heat-treated pine / hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "CP series (chemical industry standard) · ISPM-15 / IPPC"
+            }
+        ],
+        "seoTitle": "CP2 Pallet (800×1200mm) — Size & Specs",
+        "h1": "CP2 Pallet — Euro-Pallet Variant",
+        "active": true,
+        "isFeatured": false,
+        "order": 5
+    },
+    {
+        "source": "catalog",
+        "slug": "cp3",
+        "title": "CP3 Pallet",
+        "subTitle": "1140 × 1140 mm",
+        "description": "1140 × 1140 mm",
+        "content": "",
+        "image": "/images/products/user_cp3_pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Chemical Pallets (CP Series)",
+        "features": [
+            "Container-Optimized",
+            "Ideal for Drums",
+            "Stable Loading Base",
+            "High Puncture Resistance",
+            "Global Shipping Grade"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "dimensions",
+                "value": "1140 × 1140 mm"
+            },
+            {
+                "key": "construction",
+                "value": "Container-optimised, stable loading base"
+            },
+            {
+                "key": "timber",
+                "value": "Heat-treated pine / hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "CP series (chemical industry standard) · ISPM-15 / IPPC"
+            },
+            {
+                "key": "applications",
+                "value": "Drummed goods and container loads"
+            }
+        ],
+        "seoTitle": "CP3 Pallet (1140×1140mm) — Size & Specs",
+        "h1": "CP3 Pallet — 1140 × 1140 mm",
+        "active": true,
+        "isFeatured": false,
+        "order": 6
+    },
+    {
+        "source": "catalog",
+        "slug": "cp4",
+        "title": "CP4 Pallet",
+        "subTitle": "1140 × 1140 mm (Peripheral)",
+        "description": "1140 × 1140 mm (Peripheral)",
+        "content": "",
+        "image": "/images/products/user_cp4_pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Chemical Pallets (CP Series)",
+        "features": [
+            "Bagged Goods Support",
+            "No Sharp Edges",
+            "Smooth Decking",
+            "ISPM-15 Certified",
+            "Refined Wood Finish"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "dimensions",
+                "value": "1140 × 1140 mm"
+            },
+            {
+                "key": "construction",
+                "value": "Peripheral deck, smooth decking, no sharp edges"
+            },
+            {
+                "key": "timber",
+                "value": "Heat-treated pine / hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "CP series (chemical industry standard) · ISPM-15 / IPPC"
+            },
+            {
+                "key": "applications",
+                "value": "Bagged goods"
+            }
+        ],
+        "seoTitle": "CP4 Pallet — Size, Specs & Chemical Use",
+        "h1": "CP4 Pallet — Smooth Deck for Bagged Goods",
+        "active": true,
+        "isFeatured": false,
+        "order": 7
+    },
+    {
+        "source": "catalog",
+        "slug": "cp5",
+        "title": "CP5 Pallet",
+        "subTitle": "760 × 1140 mm",
+        "description": "760 × 1140 mm",
+        "content": "",
+        "image": "/images/products/user_cp5_pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Chemical Pallets (CP Series)",
+        "features": [
+            "Small Format Bags",
+            "Standard CP Design",
+            "High Unitization",
+            "Treated Timber",
+            "Global Acceptability"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "dimensions",
+                "value": "760 × 1140 mm"
+            },
+            {
+                "key": "construction",
+                "value": "Standard CP design"
+            },
+            {
+                "key": "timber",
+                "value": "Heat-treated pine / hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "CP series (chemical industry standard) · ISPM-15 / IPPC"
+            },
+            {
+                "key": "applications",
+                "value": "Small-format bags"
+            }
+        ],
+        "seoTitle": "CP5 Pallet (760×1140mm) — Size & Specs",
+        "h1": "CP5 Pallet — Small-Format Bag Handling",
+        "active": true,
+        "isFeatured": false,
+        "order": 8
+    },
+    {
+        "source": "catalog",
+        "slug": "cp6",
+        "title": "CP6 Pallet",
+        "subTitle": "1200 × 1000 mm (Double)",
+        "description": "1200 × 1000 mm (Double)",
+        "content": "",
+        "image": "/images/products/user_cp6_pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Chemical Pallets (CP Series)",
+        "features": [
+            "Double Deck Design",
+            "Maximum Rigidity",
+            "High Stack Loading",
+            "Chemical Grade",
+            "Export Compliant"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "dimensions",
+                "value": "1200 × 1000 mm"
+            },
+            {
+                "key": "construction",
+                "value": "Double-deck design"
+            },
+            {
+                "key": "timber",
+                "value": "Heat-treated pine / hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "CP series (chemical industry standard) · ISPM-15 / IPPC"
+            },
+            {
+                "key": "applications",
+                "value": "High stack loading"
+            }
+        ],
+        "seoTitle": "CP6 Pallet (1200×1000mm) — Size & Specs",
+        "h1": "CP6 Pallet — Double-Deck Construction",
+        "active": true,
+        "isFeatured": false,
+        "order": 9
+    },
+    {
+        "source": "catalog",
+        "slug": "cp7",
+        "title": "CP7 Pallet",
+        "subTitle": "1300 × 1100 mm",
+        "description": "1300 × 1100 mm",
+        "content": "",
+        "image": "/images/products/user_cp7_pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Chemical Pallets (CP Series)",
+        "features": [
+            "Extra Wide Base",
+            "Oversized Bags",
+            "Stable Footing",
+            "ISPM-15 Pine",
+            "Precision Sized"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "dimensions",
+                "value": "1300 × 1100 mm"
+            },
+            {
+                "key": "construction",
+                "value": "Extra-wide base"
+            },
+            {
+                "key": "timber",
+                "value": "ISPM-15 pine"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "CP series (chemical industry standard) · ISPM-15 / IPPC"
+            },
+            {
+                "key": "applications",
+                "value": "Oversized bags"
+            }
+        ],
+        "seoTitle": "CP7 Pallet (1300×1100mm) — Size & Specs",
+        "h1": "CP7 Pallet — Extra-Wide Base",
+        "active": true,
+        "isFeatured": false,
+        "order": 10
+    },
+    {
+        "source": "catalog",
+        "slug": "cp8",
+        "title": "CP8 Pallet",
+        "subTitle": "1140 × 1140 mm (Drilled)",
+        "description": "1140 × 1140 mm (Drilled)",
+        "content": "",
+        "image": "/images/products/user_cp8_pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Chemical Pallets (CP Series)",
+        "features": [
+            "Drum Discharge Design",
+            "High Strength",
+            "Solid Perimeter",
+            "Chemical Safe",
+            "ISPM-15 HT"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "dimensions",
+                "value": "1140 × 1140 mm"
+            },
+            {
+                "key": "construction",
+                "value": "Solid perimeter, drilled for drum discharge"
+            },
+            {
+                "key": "timber",
+                "value": "Heat-treated pine / hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "CP series (chemical industry standard) · ISPM-15 / IPPC"
+            },
+            {
+                "key": "applications",
+                "value": "Drum discharge"
+            }
+        ],
+        "seoTitle": "CP8 Pallet (1140×1140mm) — Size & Specs",
+        "h1": "CP8 Pallet — Drum Discharge Design",
+        "active": true,
+        "isFeatured": false,
+        "order": 11
+    },
+    {
+        "source": "catalog",
+        "slug": "cp9",
+        "title": "CP9 Pallet",
+        "subTitle": "1140 × 1140 mm (Elite)",
+        "description": "1140 × 1140 mm (Elite)",
+        "content": "",
+        "image": "/images/products/user_cp9_pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Chemical Pallets (CP Series)",
+        "features": [
+            "Full Peripheral Base",
+            "Max Stability",
+            "Elite CP Quality",
+            "Stacking Friendly",
+            "International Export"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "dimensions",
+                "value": "1140 × 1140 mm"
+            },
+            {
+                "key": "construction",
+                "value": "Full peripheral base"
+            },
+            {
+                "key": "timber",
+                "value": "Heat-treated pine / hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "CP series (chemical industry standard) · ISPM-15 / IPPC"
+            },
+            {
+                "key": "applications",
+                "value": "International export, stacked loads"
+            }
+        ],
+        "seoTitle": "CP9 Pallet (1140×1140mm) — Size & Specs",
+        "h1": "CP9 Pallet — 1140 × 1140 mm",
+        "active": true,
+        "isFeatured": false,
+        "order": 12
+    },
+    {
+        "source": "catalog",
+        "slug": "plywood-pallet",
+        "title": "Plywood Pallets",
+        "subTitle": "Splinter-Free Surface",
+        "description": "Splinter-Free Surface",
+        "content": "",
+        "image": "/images/products/plywood-pallets.webp",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Special Pallets",
+        "features": [
+            "No ISPM-15 Required",
+            "Lighter Weight",
+            "Hygienic Surface",
+            "Ideal for Pharma",
+            "Smooth Loading Face"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "construction",
+                "value": "Smooth, splinter-free loading face"
+            },
+            {
+                "key": "timber",
+                "value": "Plywood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 exempt (processed plywood)"
+            },
+            {
+                "key": "standard",
+                "value": "ISPM-15 exempt · ISO 9001:2015"
+            },
+            {
+                "key": "applications",
+                "value": "Pharmaceutical and hygiene-sensitive cargo"
+            }
+        ],
+        "seoTitle": "Plywood Pallets — Splinter-Free, Export Grade",
+        "h1": "Plywood Pallets — Splinter-Free Surface",
+        "active": true,
+        "isFeatured": false,
+        "order": 13
+    },
+    {
+        "source": "catalog",
+        "slug": "reusable-collar",
+        "title": "Reusable Collar Pallet",
+        "subTitle": "Modular Box System",
+        "description": "Modular Box System",
+        "content": "",
+        "image": "/images/products/Reusable-Collar-Pallet.jpg",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Special Pallets",
+        "features": [
+            "Convert Pallet to Box",
+            "Collapsible Design",
+            "Scalable Height",
+            "Sturdy Side Hinges",
+            "Space Saving Return"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "construction",
+                "value": "Hinged collapsible collars, scalable height"
+            },
+            {
+                "key": "timber",
+                "value": "Heat-treated pine / hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "ISPM-15 / IPPC · ISO 9001:2015 · BIS IS:1276"
+            },
+            {
+                "key": "applications",
+                "value": "Returnable and reusable box systems"
+            }
+        ],
+        "seoTitle": "Pallet Collars — Reusable Collar Boxes",
+        "h1": "Pallet Collars — Modular Collar Box System",
+        "active": true,
+        "isFeatured": false,
+        "order": 14
+    },
+    {
+        "source": "catalog",
+        "slug": "molded-pallets",
+        "title": "Molded Pallets",
+        "subTitle": "Pressed Wood Fiber",
+        "description": "Pressed Wood Fiber",
+        "content": "",
+        "image": "/images/products/engineered-molded-wood-pallets.jpg",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Special Pallets",
+        "features": [
+            "Nestable Design",
+            "ISPM-15 Exempt",
+            "Consistent Dimensions",
+            "No Nails or Screws",
+            "Recycled Wood Fiber"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "construction",
+                "value": "One-piece nestable moulding, no nails or screws"
+            },
+            {
+                "key": "timber",
+                "value": "Recycled wood fibre"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 exempt (heat-moulded fibre)"
+            },
+            {
+                "key": "standard",
+                "value": "ISPM-15 exempt · ISO 9001:2015"
+            },
+            {
+                "key": "applications",
+                "value": "Nestable export and return logistics"
+            }
+        ],
+        "seoTitle": "Moulded Pallets — Nestable, One-Piece Design",
+        "h1": "Moulded Pallets — Pressed Wood Fibre",
+        "active": true,
+        "isFeatured": false,
+        "order": 15
+    },
+    {
+        "source": "catalog",
+        "slug": "collapsible-reusable",
+        "title": "Collapsible Reusable Pallets",
+        "subTitle": "Eco-Friendly Loop",
+        "description": "Eco-Friendly Loop",
+        "content": "",
+        "image": "/images/products/Collapsible-Reusable-Pallets.jpg",
+        "gallery": [],
+        "category": "wooden-pallets",
+        "subCategory": "Special Pallets",
+        "features": [
+            "Foldable Structure",
+            "Long Lifecycle",
+            "Pine / Metal Mix",
+            "Zero Tool Assembly",
+            "Optimized Logistics"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "construction",
+                "value": "Foldable structure, zero-tool assembly"
+            },
+            {
+                "key": "timber",
+                "value": "Pine / metal mix"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 heat treatment at 56 °C"
+            },
+            {
+                "key": "marking",
+                "value": "IPPC / ISPM-15 stamp"
+            },
+            {
+                "key": "standard",
+                "value": "ISPM-15 / IPPC · ISO 9001:2015 · BIS IS:1276"
+            },
+            {
+                "key": "applications",
+                "value": "Closed-loop reusable logistics"
+            }
+        ],
+        "seoTitle": "Collapsible Pallet Boxes — Foldable & Reusable",
+        "h1": "Collapsible Pallet Boxes — Foldable & Reusable",
+        "active": true,
+        "isFeatured": false,
+        "order": 16
+    },
+    {
+        "source": "catalog",
+        "slug": "galvanized-pallet",
+        "title": "Galvanized Metal Pallet",
+        "subTitle": "Rust-Proof Logistics",
+        "description": "Rust-Proof Logistics",
+        "content": "",
+        "image": "/images/products/GALVANIZ-METAL-PALET-80X120-CM.webp",
+        "gallery": [],
+        "category": "metal-pallets",
+        "subCategory": "Standard Types",
+        "features": [
+            "Hot-Dip Galvanized",
+            "Extreme Longevity",
+            "Fire Resistant",
+            "Zero Splintering",
+            "No Bacteria Growth"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 17
+    },
+    {
+        "source": "catalog",
+        "slug": "corrosion-resistant-metal",
+        "title": "Corrosion Resistant Metal Pallet",
+        "subTitle": "Pharma & Chemical Grade",
+        "description": "Pharma & Chemical Grade",
+        "content": "",
+        "image": "/images/products/Corrosion-Resistant-Metal-Pallet.avif",
+        "gallery": [],
+        "category": "metal-pallets",
+        "subCategory": "Standard Types",
+        "features": [
+            "Special Coating",
+            "Washable Design",
+            "High Weight Capacity",
+            "Smooth Welds",
+            "Longer Asset Life"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 18
+    },
+    {
+        "source": "catalog",
+        "slug": "ms-pallet",
+        "title": "MS Pallet",
+        "subTitle": "Mild Steel Industrial",
+        "description": "Mild Steel Industrial",
+        "content": "",
+        "image": "/images/products/MS-Pallet.jpg",
+        "gallery": [],
+        "category": "metal-pallets",
+        "subCategory": "Standard Types",
+        "features": [
+            "Heavy Gauge Steel",
+            "Powder Coated",
+            "Custom Color Coding",
+            "High Impact Strength",
+            "Structural Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 19
+    },
+    {
+        "source": "catalog",
+        "slug": "heavy-duty-metal",
+        "title": "Heavy Duty Metal Pallet",
+        "subTitle": "Multi-Ton Capacity",
+        "description": "Multi-Ton Capacity",
+        "content": "",
+        "image": "/images/products/industrial-metal-pallets-manufacturer.png",
+        "gallery": [],
+        "category": "metal-pallets",
+        "subCategory": "Standard Types",
+        "features": [
+            "Reinforced Rails",
+            "5,000kg+ Support",
+            "Custom Engineering",
+            "Crane Lifting Points",
+            "Industrial Finish"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 20
+    },
+    {
+        "source": "catalog",
+        "slug": "aluminum-pallet",
+        "title": "Aluminum Pallet",
+        "subTitle": "Ultra-Lightweight Precision",
+        "description": "Ultra-Lightweight Precision",
+        "content": "",
+        "image": "/images/products/Aluminium_flat_pallet_pdplarge-mrd--650915_AFS_00_00_00_13489266.jpg",
+        "gallery": [],
+        "category": "metal-pallets",
+        "subCategory": "Standard Types",
+        "features": [
+            "6061-T6 Grade Alloy",
+            "Weight: 12kg Standard",
+            "USDA/FDA Compliant",
+            "Recyclable Scrappage",
+            "Anti-Static Property"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 21
+    },
+    {
+        "source": "catalog",
+        "slug": "rackable-metal-pallet",
+        "title": "Rackable Metal Pallet",
+        "subTitle": "High-Bay Storage",
+        "description": "High-Bay Storage",
+        "content": "",
+        "image": "/images/products/Rackable-Metal-Pallet.webp",
+        "gallery": [],
+        "category": "metal-pallets",
+        "subCategory": "Standard Types",
+        "features": [
+            "Center Reinforcement",
+            "Deflection Optimized",
+            "Edge Retainers",
+            "Compatible with ASRS",
+            "Stacking Safety Lock"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 22
+    },
+    {
+        "source": "catalog",
+        "slug": "honeycomb-paper-pallet",
+        "title": "Honeycomb Paper Pallet",
+        "subTitle": "Structural Lightweight",
+        "description": "Structural Lightweight",
+        "content": "",
+        "image": "/images/products/Honeycomb-Paper-Pallet.avif",
+        "gallery": [],
+        "category": "paper-pallets",
+        "subCategory": "Paper Options",
+        "features": [
+            "High Compressive Strength",
+            "ISPM-15 Exempt",
+            "100% Recyclable",
+            "Shock Absorbing",
+            "Air Freight Friendly"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 23
+    },
+    {
+        "source": "catalog",
+        "slug": "two-way-paper-pallet",
+        "title": "Two Way Paper Pallet",
+        "subTitle": "Economical Logistics",
+        "description": "Economical Logistics",
+        "content": "",
+        "image": "/images/products/hexacell-paper-pallets.png",
+        "gallery": [],
+        "category": "paper-pallets",
+        "subCategory": "Paper Options",
+        "features": [
+            "Kraft Paper Core",
+            "Standard Sizes",
+            "Export Friendly",
+            "Low Carbon Footprint",
+            "Dry Storage Only"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 24
+    },
+    {
+        "source": "catalog",
+        "slug": "disposable-paper-pallet",
+        "title": "Disposable Paper Pallet",
+        "subTitle": "One-Way Transit",
+        "description": "One-Way Transit",
+        "content": "",
+        "image": "/images/products/paper-pallet-disposable-and-honey-comb-paper-pallets-359811324-tfv79.avif",
+        "gallery": [],
+        "category": "paper-pallets",
+        "subCategory": "Paper Options",
+        "features": [
+            "Single Use Optimized",
+            "Ultra Low Weight",
+            "Cost Effective",
+            "Bio-Degradable",
+            "Easy Disposal"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 25
+    },
+    {
+        "source": "catalog",
+        "slug": "export-plastic-pallet",
+        "title": "Export Plastic Pallet",
+        "subTitle": "Zero Pathogen Risk",
+        "description": "Zero Pathogen Risk",
+        "content": "",
+        "image": "/images/products/Plastic-Pallets-for-Export.png",
+        "gallery": [],
+        "category": "plastic-pallets",
+        "subCategory": "Molded Plastic",
+        "features": [
+            "Virgin/Recycled HDPE",
+            "ISPM-15 Exempt",
+            "Washable surface",
+            "Nestable for Storage",
+            "Impervious to Water"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 26
+    },
+    {
+        "source": "catalog",
+        "slug": "injection-molded-pallet",
+        "title": "Injection Molded Pallet",
+        "subTitle": "Precision Integrity",
+        "description": "Precision Integrity",
+        "content": "",
+        "image": "/images/products/Injection-Molded-Pallet.webp",
+        "gallery": [],
+        "category": "plastic-pallets",
+        "subCategory": "Molded Plastic",
+        "features": [
+            "Consistent Weight",
+            "High Strength",
+            "Ergonomic Handling",
+            "No Splinters",
+            "Pharma Certified"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 27
+    },
+    {
+        "source": "catalog",
+        "slug": "roto-molded-pallet",
+        "title": "Roto Molded Pallet",
+        "subTitle": "Extra Heavy Duty",
+        "description": "Extra Heavy Duty",
+        "content": "",
+        "image": "/images/products/Roto-Molded-Pallet-recyclable-nestable-pallets-500x500.webp",
+        "gallery": [],
+        "category": "plastic-pallets",
+        "subCategory": "Molded Plastic",
+        "features": [
+            "Seamless Construction",
+            "Impact Resistant",
+            "Custom Inserts",
+            "Food Grade Design",
+            "Long Asset Life"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 28
+    },
+    {
+        "source": "catalog",
+        "slug": "automobile-industry-pallet",
+        "title": "Automobile Industry Pallet",
+        "subTitle": "Parts Specific Design",
+        "description": "Parts Specific Design",
+        "content": "",
+        "image": "/images/products/Automobile-Industry-Pallet.jpeg",
+        "gallery": [],
+        "category": "plastic-pallets",
+        "subCategory": "Molded Plastic",
+        "features": [
+            "Reinforced Deck",
+            "High Static Load",
+            "Standardized sizes",
+            "Easy Cleaning",
+            "Chemical Resistant"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 29
+    },
+    {
+        "source": "catalog",
+        "slug": "warehouse-plastic-pallet",
+        "title": "Warehouse Plastic Pallet",
+        "subTitle": "Internal Logistics",
+        "description": "Internal Logistics",
+        "content": "",
+        "image": "/images/products/Warehouse-Plastic-Pallet.jpeg",
+        "gallery": [],
+        "category": "plastic-pallets",
+        "subCategory": "Molded Plastic",
+        "features": [
+            "Rackable Design",
+            "Sturdy Beams",
+            "Anti-Slip Deck",
+            "Long Lifecycle",
+            "Standard Blue/Black"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 30
+    },
+    {
+        "source": "catalog",
+        "slug": "hd-plastic-pallet",
+        "title": "Heavy Duty Plastic Pallet",
+        "subTitle": "Dynamic Power",
+        "description": "Dynamic Power",
+        "content": "",
+        "image": "/images/products/Heavy-Duty-Plastic-Palletsolid-plastic-pallets31493430861.webp",
+        "gallery": [],
+        "category": "plastic-pallets",
+        "subCategory": "Molded Plastic",
+        "features": [
+            "Steel Reinforcement",
+            "Max Load Design",
+            "Impact Buffers",
+            "Extreme Durability",
+            "Industrial Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 31
+    },
+    {
+        "source": "catalog",
+        "slug": "press-wood-pallet",
+        "title": "Press Wood Pallet",
+        "subTitle": "Nestable Engineered",
+        "description": "Nestable Engineered",
+        "content": "",
+        "image": "/images/products/press-wood-pallets.jpg",
+        "gallery": [],
+        "category": "molded-pallets",
+        "subCategory": "Pressed Wood",
+        "features": [
+            "Heat Molded Fiber",
+            "Space Saving Nesting",
+            "ISPM-15 Exempt",
+            "Rounded Corners",
+            "100% Bio-Material"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "construction",
+                "value": "Heat-moulded fibre, nestable, rounded corners"
+            },
+            {
+                "key": "timber",
+                "value": "Moulded wood fibre (100% bio-material)"
+            },
+            {
+                "key": "treatment",
+                "value": "ISPM-15 exempt"
+            },
+            {
+                "key": "standard",
+                "value": "ISPM-15 exempt · ISO 9001:2015 · ECO Certified"
+            },
+            {
+                "key": "applications",
+                "value": "Space-saving export and FMCG logistics"
+            }
+        ],
+        "seoTitle": "Press Wood Pallets — Nestable & Export Ready",
+        "h1": "Press Wood Pallets — Nestable Engineered Fibre",
+        "active": true,
+        "isFeatured": false,
+        "order": 32
+    },
+    {
+        "source": "catalog",
+        "slug": "hydraulic-molded-pallet",
+        "title": "Hydraulic Molded Pallet",
+        "subTitle": "High Pressure Core",
+        "description": "High Pressure Core",
+        "content": "",
+        "image": "/images/products/user_molded_pallets.jpg",
+        "gallery": [],
+        "category": "molded-pallets",
+        "subCategory": "Pressed Wood",
+        "features": [
+            "Precision Weight",
+            "Dynamic Stability",
+            "Low Cost Export",
+            "Stacking Friendly",
+            "Eco-Certified"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 33
+    },
+    {
+        "source": "catalog",
+        "slug": "odc-heavy-skid",
+        "title": "ODC Heavy Load Skid",
+        "subTitle": "Multi-Ton Base",
+        "description": "Multi-Ton Base",
+        "content": "",
+        "image": "/images/products/user_wooden_skid.png",
+        "gallery": [],
+        "category": "wooden-skids",
+        "subCategory": "Transport Skids",
+        "features": [
+            "Engineered Pine/Hardwood",
+            "Custom Beam Thickness",
+            "Bolted Construction",
+            "Load Distributing Rails",
+            "Crane-Ready Design"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 34
+    },
+    {
+        "source": "catalog",
+        "slug": "rain-protection-skid",
+        "title": "Rain/Dust Protection Skid",
+        "subTitle": "Covered Base System",
+        "description": "Covered Base System",
+        "content": "",
+        "image": "/images/products/user_wooden_skid.png",
+        "gallery": [],
+        "category": "wooden-skids",
+        "subCategory": "Transport Skids",
+        "features": [
+            "Integrated Casing",
+            "Waterproof Sealants",
+            "VCI Compatible",
+            "Durable Bottom Rail",
+            "Outdoor Safe"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 35
+    },
+    {
+        "source": "catalog",
+        "slug": "heavy-equipment-skid",
+        "title": "Heavy Equipment Transport Skid",
+        "subTitle": "Machinery Grade",
+        "description": "Machinery Grade",
+        "content": "",
+        "image": "/images/products/user_wooden_skid.png",
+        "gallery": [],
+        "category": "wooden-skids",
+        "subCategory": "Transport Skids",
+        "features": [
+            "Anti-Skid Surface",
+            "Steel Bracket Supports",
+            "Custom Dimensioning",
+            "Global Export Grade",
+            "ISPM-15 HT"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 36
+    },
+    {
+        "source": "catalog",
+        "slug": "wooden-crates",
+        "title": "Wooden Crates",
+        "subTitle": "Open-Slat Protection",
+        "description": "Open-Slat Protection",
+        "content": "",
+        "image": "/images/products/user_wooden_crates.avif",
+        "gallery": [],
+        "category": "wooden-boxes",
+        "subCategory": "Crate Options",
+        "features": [
+            "ISPM-15 Certified",
+            "Cost-Effective Protection",
+            "Visible Cargo",
+            "Standard & Custom Sizes",
+            "High Ventilation"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 37
+    },
+    {
+        "source": "catalog",
+        "slug": "heavy-equipment-boxes",
+        "title": "Heavy Equipment Boxes",
+        "subTitle": "Reinforced Enclosure",
+        "description": "Reinforced Enclosure",
+        "content": "",
+        "image": "/images/products/user_wooden_boxes.png",
+        "gallery": [],
+        "category": "wooden-boxes",
+        "subCategory": "Casing Options",
+        "features": [
+            "Thick Wood Sheathing",
+            "Internal Framing",
+            "Bolted Latches",
+            "Shock Dampening",
+            "Custom CNC Cut"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 38
+    },
+    {
+        "source": "catalog",
+        "slug": "storage-boxes",
+        "title": "Storage Boxes",
+        "subTitle": "Long Term Crate",
+        "description": "Long Term Crate",
+        "content": "",
+        "image": "/images/products/user_wooden_boxes.png",
+        "gallery": [],
+        "category": "wooden-boxes",
+        "subCategory": "Casing Options",
+        "features": [
+            "Hinged Lids",
+            "Stackable Corners",
+            "Durable Handles",
+            "Pest Protected",
+            "Pine Construction"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 39
+    },
+    {
+        "source": "catalog",
+        "slug": "standard-export-boxes",
+        "title": "Standard Export Boxes",
+        "subTitle": "Phytosanitary Compliant",
+        "description": "Phytosanitary Compliant",
+        "content": "",
+        "image": "/images/products/Export-Container.jpg",
+        "gallery": [],
+        "category": "plywood-boxes",
+        "subCategory": "Export Packaging",
+        "features": [
+            "High Strength-to-Weight",
+            "ISPM-15 Exempt Bulk",
+            "Smooth Surface",
+            "Nail-Free Design",
+            "Flat-Pack Delivery"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 40
+    },
+    {
+        "source": "catalog",
+        "slug": "vacuum-packing-boxes",
+        "title": "Vacuum Packing Boxes",
+        "subTitle": "Hermetic Casing",
+        "description": "Hermetic Casing",
+        "content": "",
+        "image": "/images/products/plywood-boxes-for-vacuum-packing-359814770-4d5za.avif",
+        "gallery": [],
+        "category": "plywood-boxes",
+        "subCategory": "Export Packaging",
+        "features": [
+            "Sealed Internal Base",
+            "Aluminum Foil Lined",
+            "Moisture Proof",
+            "Custom Internal Blocking",
+            "VCI Integration"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 41
+    },
+    {
+        "source": "catalog",
+        "slug": "epe-foam-boxes",
+        "title": "EPE Foam Boxes",
+        "subTitle": "Cushioned Internal",
+        "description": "Cushioned Internal",
+        "content": "",
+        "image": "/images/products/EPE-Foam-Boxes.jpeg",
+        "gallery": [],
+        "category": "plywood-boxes",
+        "subCategory": "Export Packaging",
+        "features": [
+            "Shock Absorbent Lining",
+            "Precision Custom Cut",
+            "Fragile Equipment Grade",
+            "Anti-Static Options",
+            "Multi-Layer Support"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 42
+    },
+    {
+        "source": "catalog",
+        "slug": "waterproof-boxes",
+        "title": "Waterproof Boxes",
+        "subTitle": "Marine Grade Plywood",
+        "description": "Marine Grade Plywood",
+        "content": "",
+        "image": "/images/products/Waterproof-Wooden-Boxes .webp",
+        "gallery": [],
+        "category": "plywood-boxes",
+        "subCategory": "Special & Functional",
+        "features": [
+            "WBP Glue Bonding",
+            "Edge Sealing",
+            "Sea-Freight Ready",
+            "No Leakage Points",
+            "High Humidity Safe"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 43
+    },
+    {
+        "source": "catalog",
+        "slug": "ispm15-certified",
+        "title": "ISPM-15 Certified Boxes",
+        "subTitle": "Timber/Plywood Hybrid",
+        "description": "Timber/Plywood Hybrid",
+        "content": "",
+        "image": "/images/products/ispm-15-certified-pinewood-boxes-for-export-cargo-shipping.png",
+        "gallery": [],
+        "category": "plywood-boxes",
+        "subCategory": "Special & Functional",
+        "features": [
+            "Official IPPC Stamp",
+            "Heat Treated Frame",
+            "Plywood Sheathing",
+            "Border-Ready Status",
+            "Compliance Guarantee"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 44
+    },
+    {
+        "source": "catalog",
+        "slug": "nail-less-boxes",
+        "title": "Nail-less Boxes",
+        "subTitle": "Steel Profile System",
+        "description": "Steel Profile System",
+        "content": "",
+        "image": "/images/products/Nail-less-Boxes.webp",
+        "gallery": [],
+        "category": "plywood-boxes",
+        "subCategory": "Special & Functional",
+        "features": [
+            "Galvanized Steel Edges",
+            "Rapid Tool-Free Assembly",
+            "Space Saving Fold",
+            "Premium Industrial Look",
+            "Reusable Logistics"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 45
+    },
+    {
+        "source": "catalog",
+        "slug": "stretch-film",
+        "title": "Stretch Film (LLDPE)",
+        "subTitle": "Cast & Blown Film",
+        "description": "Cast & Blown Film",
+        "content": "",
+        "image": "/images/products/user_stretch_film.jpg",
+        "gallery": [],
+        "category": "packaging-materials",
+        "subCategory": "Basic Materials",
+        "features": [
+            "High Cling Force",
+            "Max Puncture Resistance",
+            "Up to 300% Stretch",
+            "Clear/Black Options",
+            "Manual & Machine Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 46
+    },
+    {
+        "source": "catalog",
+        "slug": "silica-gel",
+        "title": "Silica Gel",
+        "subTitle": "Desiccant Protection",
+        "description": "Desiccant Protection",
+        "content": "",
+        "image": "/images/products/Silica-Gel.avif",
+        "gallery": [],
+        "category": "packaging-materials",
+        "subCategory": "Basic Materials",
+        "features": [
+            "High Adsorption Rate",
+            "Tyvek Packaging",
+            "Indicator Beads",
+            "DMF Free",
+            "Various Sachet Sizes"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 47
+    },
+    {
+        "source": "catalog",
+        "slug": "vci-paper",
+        "title": "Anti-Corrosion (VCI) Paper",
+        "subTitle": "Metal Surface Protection",
+        "description": "Metal Surface Protection",
+        "content": "",
+        "image": "/images/products/VCI-paper-example.jpg",
+        "gallery": [],
+        "category": "packaging-materials",
+        "subCategory": "Basic Materials",
+        "features": [
+            "Active VCI Atoms",
+            "Eco-Friendly Kraft",
+            "No Residue Leave",
+            "Long-Term Warranty",
+            "Multimetal Protection"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 48
+    },
+    {
+        "source": "catalog",
+        "slug": "vci-poly-bag",
+        "title": "VCI Poly Bags",
+        "subTitle": "Ferrous Metal Shield",
+        "description": "Ferrous Metal Shield",
+        "content": "",
+        "image": "/images/products/vci-poly-bag-500x500.webp",
+        "gallery": [],
+        "category": "packaging-materials",
+        "subCategory": "Basic Materials",
+        "features": [
+            "3D Gusseted Options",
+            "Moisture Barrier Poly",
+            "Blue/Yellow Tint",
+            "Active Vapor release",
+            "Automotive Approved"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 49
+    },
+    {
+        "source": "catalog",
+        "slug": "dehumidifier",
+        "title": "Industrial Dehumidifier",
+        "subTitle": "Clay/Silica Packs",
+        "description": "Clay/Silica Packs",
+        "content": "",
+        "image": "/images/products/Industrial-Dehumidifier.jpeg",
+        "gallery": [],
+        "category": "packaging-materials",
+        "subCategory": "Protection & Monitoring",
+        "features": [
+            "Container-Large Capacity",
+            "Moisture Absorption",
+            "Dew Point Reduction",
+            "Cargo Safe Hooks",
+            "Long Shipments Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 50
+    },
+    {
+        "source": "catalog",
+        "slug": "angle-boards",
+        "title": "Edge/Angle Boards",
+        "subTitle": "Paper/Plastic Guard",
+        "description": "Paper/Plastic Guard",
+        "content": "",
+        "image": "/images/products/Edge-Angle Boards.jpg",
+        "gallery": [],
+        "category": "packaging-materials",
+        "subCategory": "Protection & Monitoring",
+        "features": [
+            "Compressed Paper Core",
+            "High Vertical Strength",
+            "Strapping Protection",
+            "Custom Lengths",
+            "Moisture Resistant"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 51
+    },
+    {
+        "source": "catalog",
+        "slug": "humidity-indicator",
+        "title": "Humidity Indicator",
+        "subTitle": "Condition Monitoring",
+        "description": "Condition Monitoring",
+        "content": "",
+        "image": "/images/products/Humidity-Indicator.avif",
+        "gallery": [],
+        "category": "packaging-materials",
+        "subCategory": "Protection & Monitoring",
+        "features": [
+            "Color Changing Circles",
+            "Cobalt-Free Options",
+            "Precise Level Markers",
+            "Adhesive Backing",
+            "Sealed Environment Check"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 52
+    },
+    {
+        "source": "catalog",
+        "slug": "rust-preventive-spray",
+        "title": "Rust Preventive Spray",
+        "subTitle": "Aerosol Protection",
+        "description": "Aerosol Protection",
+        "content": "",
+        "image": "/images/products/rust-preventive-ai.png",
+        "gallery": [],
+        "category": "packaging-materials",
+        "subCategory": "Protection & Monitoring",
+        "features": [
+            "Deep Penetration",
+            "Drying Barrier Film",
+            "Salt Spray Tested",
+            "Easy Application",
+            "Tooling Grade Protection"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 53
+    },
+    {
+        "source": "catalog",
+        "slug": "thermal-pallet-cover",
+        "title": "Thermal Pallet Covers",
+        "subTitle": "Insulated Barrier",
+        "description": "Insulated Barrier",
+        "content": "",
+        "image": "/images/products/user_thermal_cover.jpg",
+        "gallery": [],
+        "category": "packaging-materials",
+        "subCategory": "Thermal Control",
+        "features": [
+            "Reflective Aluminum Layer",
+            "Temperature Maintenance",
+            "UV Resistant",
+            "Custom Dimensions",
+            "Reusable & Durable"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 54
+    },
+    {
+        "source": "catalog",
+        "slug": "container-thermal-liner",
+        "title": "Container Thermal Liners",
+        "subTitle": "Full Container Shield",
+        "description": "Full Container Shield",
+        "content": "",
+        "image": "/images/products/Container-Thermal-Liners.jpg",
+        "gallery": [],
+        "category": "packaging-materials",
+        "subCategory": "Thermal Control",
+        "features": [
+            "Six-Sided Protection",
+            "Easy Installation",
+            "Radiant Heat Barrier",
+            "Moisture Resistance",
+            "FMCG/Pharma Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 55
+    },
+    {
+        "source": "catalog",
+        "slug": "vci-film",
+        "title": "VCI Film",
+        "subTitle": "Volatile Corrosion Protection",
+        "description": "Volatile Corrosion Protection",
+        "content": "",
+        "image": "/images/products/VCI-Film.jpg",
+        "gallery": [],
+        "category": "packaging-laminates",
+        "subCategory": "Barrier Films",
+        "features": [
+            "Integrated VCI Resin",
+            "Transparent Blue/Yellow",
+            "Hermetic Sealing Capability",
+            "No Oiling Required",
+            "Automotive Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 56
+    },
+    {
+        "source": "catalog",
+        "slug": "hessian-cloth",
+        "title": "Hessian Cloth",
+        "subTitle": "Jute Packaging",
+        "description": "Jute Packaging",
+        "content": "",
+        "image": "/images/products/hessian-cloth-500x500.webp",
+        "gallery": [],
+        "category": "packaging-laminates",
+        "subCategory": "Barrier Films",
+        "features": [
+            "Natural Fiber",
+            "Breathable Material",
+            "Sandbags & Sacks",
+            "Eco-Friendly",
+            "Industrial Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 57
+    },
+    {
+        "source": "catalog",
+        "slug": "aluminum-foil",
+        "title": "Aluminum Foil (3/4 Layer)",
+        "subTitle": "Extreme Barrier",
+        "description": "Extreme Barrier",
+        "content": "",
+        "image": "/images/products/Aluminum-Foil-(3:4 Layer).webp",
+        "gallery": [],
+        "category": "packaging-laminates",
+        "subCategory": "Barrier Films",
+        "features": [
+            "PET/ALU/PE Triplex",
+            "Zero WVTR rate",
+            "Heat Sealable",
+            "Military Grade (MIL-SPEC)",
+            "Export Sea-Freight Type"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 58
+    },
+    {
+        "source": "catalog",
+        "slug": "kraft-laminate",
+        "title": "Kraft Paper Laminate",
+        "subTitle": "Reinforced Wrapping",
+        "description": "Reinforced Wrapping",
+        "content": "",
+        "image": "/images/products/Kraft-Paper-Laminate.webp",
+        "gallery": [],
+        "category": "packaging-laminates",
+        "subCategory": "Barrier Films",
+        "features": [
+            "Poly-Coated Interior",
+            "High Tear Resistance",
+            "Moisture Barrier",
+            "Neutral PH Balance",
+            "Industrial Bundle Wrap"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 59
+    },
+    {
+        "source": "catalog",
+        "slug": "pet-barrier-film",
+        "title": "PET Barrier Film",
+        "subTitle": "High Clarity Shield",
+        "description": "High Clarity Shield",
+        "content": "",
+        "image": "/images/products/PET-Barrier-Film.avif",
+        "gallery": [],
+        "category": "packaging-laminates",
+        "subCategory": "Barrier Films",
+        "features": [
+            "Biaxially Oriented",
+            "Gas Barrier Property",
+            "Aroma Protection",
+            "Static Dissipative",
+            "Pharma Packaging Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 60
+    },
+    {
+        "source": "catalog",
+        "slug": "marine-plywood",
+        "title": "Marine Plywood",
+        "subTitle": "WBP Grade Board",
+        "description": "WBP Grade Board",
+        "content": "",
+        "image": "/images/products/marine-grade-plywood-1000x1000.png",
+        "gallery": [],
+        "category": "plywood-wood-material",
+        "subCategory": "Industrial Boards",
+        "features": [
+            "Boiling Water Proof",
+            "Face/Back Selection",
+            "Termite Resistant",
+            "Structural Rigidity",
+            "Export Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 61
+    },
+    {
+        "source": "catalog",
+        "slug": "osb-board",
+        "title": "OSB Board",
+        "subTitle": "Oriented Strand Board",
+        "description": "Oriented Strand Board",
+        "content": "",
+        "image": "/images/products/OSB-Plywood-Board.webp",
+        "gallery": [],
+        "category": "plywood-wood-material",
+        "subCategory": "Industrial Boards",
+        "features": [
+            "High Flexural Strength",
+            "Engineered Wood Flakes",
+            "Low Cost Packaging",
+            "Structural Bracing",
+            "Standard Sizes"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 62
+    },
+    {
+        "source": "catalog",
+        "slug": "mdf-industrial",
+        "title": "Industrial MDF",
+        "subTitle": "Medium Density Fiberboard",
+        "description": "Medium Density Fiberboard",
+        "content": "",
+        "image": "/images/products/Industrial-Grade-MDF-Edge-Bander-for-Perfect-Furniture-Edges.avif",
+        "gallery": [],
+        "category": "plywood-wood-material",
+        "subCategory": "Industrial Boards",
+        "features": [
+            "Homogeneous Density",
+            "Prime Paint Surface",
+            "Precision Machining",
+            "Carb2 Compliant",
+            "Pattern Making Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 63
+    },
+    {
+        "source": "catalog",
+        "slug": "nz-pine",
+        "title": "New Zealand Pine",
+        "subTitle": "Softwood Export Grade",
+        "description": "Softwood Export Grade",
+        "content": "",
+        "image": "/images/products/new-zealand-pine-wood-timber-075.jpg",
+        "gallery": [],
+        "category": "plywood-wood-material",
+        "subCategory": "Timber Types",
+        "features": [
+            "Radiata Pine",
+            "Fast Growth Timber",
+            "Excellent Workability",
+            "Kiln Dried (KD)",
+            "Standard Pallet Wood"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "timber",
+                "value": "Radiata pine (New Zealand softwood)"
+            },
+            {
+                "key": "moistureContent",
+                "value": "Kiln dried (KD)"
+            },
+            {
+                "key": "treatment",
+                "value": "Kiln dried"
+            },
+            {
+                "key": "applications",
+                "value": "Standard pallet timber for export packing"
+            }
+        ],
+        "seoTitle": "NZ Pine Pallets — Export Grade Softwood",
+        "h1": "NZ Pine Pallets — Export-Grade Softwood",
+        "active": true,
+        "isFeatured": false,
+        "order": 64
+    },
+    {
+        "source": "catalog",
+        "slug": "jungle-wood",
+        "title": "Jungle Wood",
+        "subTitle": "Hardwood Density",
+        "description": "Hardwood Density",
+        "content": "",
+        "image": "/images/products/2-6-inches-teak-jungle-wood-plank-anti-slip-waterproof--353.jpg",
+        "gallery": [],
+        "category": "plywood-wood-material",
+        "subCategory": "Timber Types",
+        "features": [
+            "Extreme Hardness",
+            "Local Native Wood",
+            "High Static Load",
+            "Heavy Skid Base",
+            "Naturally Durable"
+        ],
+        "specifications": [],
+        "specTable": [
+            {
+                "key": "timber",
+                "value": "Local native hardwood"
+            },
+            {
+                "key": "treatment",
+                "value": "Kiln dried"
+            },
+            {
+                "key": "applications",
+                "value": "Heavy skid bases and high static-load pallets"
+            }
+        ],
+        "seoTitle": "Jungle Wood Pallets — Density & Load Capacity",
+        "h1": "Jungle Wood Pallets — Hardwood Density",
+        "active": true,
+        "isFeatured": false,
+        "order": 65
+    },
+    {
+        "source": "catalog",
+        "slug": "eye-bolts",
+        "title": "Eye Bolts",
+        "subTitle": "Lifting Point",
+        "description": "Lifting Point",
+        "content": "",
+        "image": "/images/products/Eye-Bolt.jpg",
+        "gallery": [],
+        "category": "packaging-hardware",
+        "subCategory": "Fasteners & Brackets",
+        "features": [
+            "Forged Steel",
+            "Metric/Imperial Threads",
+            "Zinc Plated",
+            "Safety Tested",
+            "Heavy Crate Lifting"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 66
+    },
+    {
+        "source": "catalog",
+        "slug": "l-brackets",
+        "title": "L Brackets",
+        "subTitle": "Corner Reinforcement",
+        "description": "Corner Reinforcement",
+        "content": "",
+        "image": "/images/products/4-Pack-Heavy-Duty-Shelf-Brackets-L-Shaped-Angle-Shelf-Brackets-5-x-3-Inch_d1439388-d095-4916-bfc8-4e97afa970b6.8536ff7fc41287b391ed1e63f687b29d.avif",
+        "gallery": [],
+        "category": "packaging-hardware",
+        "subCategory": "Fasteners & Brackets",
+        "features": [
+            "Thick Gauge Steel",
+            "Pre-Drilled Holes",
+            "Heavy Box Support",
+            "Anti-Rust Coating",
+            "Structural Integrity"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 67
+    },
+    {
+        "source": "catalog",
+        "slug": "coil-nails",
+        "title": "Coil Nails",
+        "subTitle": "Pneumatic Fastening",
+        "description": "Pneumatic Fastening",
+        "content": "",
+        "image": "/images/products/coil-nail-smooth.jpg",
+        "gallery": [],
+        "category": "packaging-hardware",
+        "subCategory": "Fasteners & Brackets",
+        "features": [
+            "Ring Shank Pattern",
+            "Wire Collated",
+            "Rust Resistant Coating",
+            "High Speed Driving",
+            "Pallet Production Standard"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 68
+    },
+    {
+        "source": "catalog",
+        "slug": "steel-strapping",
+        "title": "Steel Strapping",
+        "subTitle": "Heavy Tension Banding",
+        "description": "Heavy Tension Banding",
+        "content": "",
+        "image": "/images/products/Steel-Strapping.jpg",
+        "gallery": [],
+        "category": "packaging-hardware",
+        "subCategory": "Fasteners & Brackets",
+        "features": [
+            "Blued & Waxed Finish",
+            "High Tensile Strength",
+            "Sharp Edge Protection",
+            "Sealless Join Ready",
+            "ODC Cargo Securing"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 69
+    },
+    {
+        "source": "catalog",
+        "slug": "corner-protectors",
+        "title": "Corner Protectors",
+        "subTitle": "Plastic/Steel Guard",
+        "description": "Plastic/Steel Guard",
+        "content": "",
+        "image": "/images/products/Corner-Protectors.png",
+        "gallery": [],
+        "category": "packaging-hardware",
+        "subCategory": "Fasteners & Brackets",
+        "features": [
+            "Impact Resistant HDPE",
+            "Radius Edge Design",
+            "Strap Alignment Rails",
+            "Prevents Edge Crushing",
+            "Reusable Durability"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 70
+    },
+    {
+        "source": "catalog",
+        "slug": "ratchet-belt",
+        "title": "Ratchet Belt",
+        "subTitle": "Polyester Webbing",
+        "description": "Polyester Webbing",
+        "content": "",
+        "image": "/images/products/ratchet-lashing-belts-for-goods-carrier.jpeg",
+        "gallery": [],
+        "category": "lashing-materials",
+        "subCategory": "Securing Systems",
+        "features": [
+            "High Break Strength",
+            "Weather Resistant",
+            "Long Lifespan",
+            "Custom Length Labels",
+            "Safety Certified"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 71
+    },
+    {
+        "source": "catalog",
+        "slug": "d-shackles",
+        "title": "D Shackles",
+        "subTitle": "Load Connection",
+        "description": "Load Connection",
+        "content": "",
+        "image": "/images/products/ms-d-shackle.jpg",
+        "gallery": [],
+        "category": "lashing-materials",
+        "subCategory": "Securing Systems",
+        "features": [
+            "Alloy Steel Forging",
+            "Screw Pin Type",
+            "Galvanized Finish",
+            "High SWL Marks",
+            "Marine Environment Safe"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 72
+    },
+    {
+        "source": "catalog",
+        "slug": "wire-rope",
+        "title": "Steel Wire Rope",
+        "subTitle": "Heavy-Duty Lashing",
+        "description": "Heavy-Duty Lashing",
+        "content": "",
+        "image": "/images/products/stainless-steel-wire-rope.jpg",
+        "gallery": [],
+        "category": "lashing-materials",
+        "subCategory": "Securing Systems",
+        "features": [
+            "Galvanized Core",
+            "IWRC Construction",
+            "High Minimum Breaking Load",
+            "Anti-Twist Design",
+            "Marine Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 73
+    },
+    {
+        "source": "catalog",
+        "slug": "chain-lashing",
+        "title": "Grade 80 Chain Lashing",
+        "subTitle": "Extreme Load Securing",
+        "description": "Extreme Load Securing",
+        "content": "",
+        "image": "/images/products/Grade-80-Chain-Lashing.webp",
+        "gallery": [],
+        "category": "lashing-materials",
+        "subCategory": "Securing Systems",
+        "features": [
+            "Alloy Steel Chain",
+            "Certified Tensioners",
+            "Toughness in Cold",
+            "High Safety Factor",
+            "Machinery Securing"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 74
+    },
+    {
+        "source": "catalog",
+        "slug": "ashfasil-gold",
+        "title": "Ashfasil Gold Coating",
+        "subTitle": "Elite Chemical Barrier",
+        "description": "Elite Chemical Barrier",
+        "content": "",
+        "image": "/images/products/Ashfasil-Gold-Coating.jpeg",
+        "gallery": [],
+        "category": "antirust-treatment",
+        "subCategory": "Coatings & Grease",
+        "features": [
+            "Deep Penetration",
+            "Gold Finish Indicator",
+            "Multi-Year Protection",
+            "Easily Removable",
+            "Automotive Approved"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 75
+    },
+    {
+        "source": "catalog",
+        "slug": "rust-prevention-gold",
+        "title": "Rust Prevention (Ashfosil GOLD Anti Rust Treatment)",
+        "subTitle": "Premium Corrosion Shield",
+        "description": "Premium Corrosion Shield",
+        "content": "",
+        "image": "/images/products/Rust Prevention (Ashfosil-GOLD-Anti-Rust-Treatment).png",
+        "gallery": [],
+        "category": "antirust-treatment",
+        "subCategory": "Coatings & Grease",
+        "features": [
+            "Industrial Grade Anti-Rust",
+            "Elite Chemical Barrier",
+            "Long-Term Metal Protection",
+            "Easy Application & Removal",
+            "Automotive & Marine Approved"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 76
+    },
+    {
+        "source": "catalog",
+        "slug": "europack-rust-prevention",
+        "title": "Europack Rust Prevention",
+        "subTitle": "Using Transparent / Golden Coating",
+        "description": "Using Transparent / Golden Coating",
+        "content": "",
+        "image": "/images/products/Rust-Prevention-Using-Transprent-Golden-Coating.png",
+        "gallery": [],
+        "category": "antirust-treatment",
+        "subCategory": "Coatings & Grease",
+        "features": [
+            "Premium Solvent-Based Coating",
+            "Transparent & Golden Options",
+            "Moisture Displacement Technology",
+            "Durable Protective Film",
+            "Precision Clean Industrial Finish"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 77
+    },
+    {
+        "source": "catalog",
+        "slug": "hood-packing",
+        "title": "Hood Packing",
+        "subTitle": "Complete Metal Enclosure",
+        "description": "Complete Metal Enclosure",
+        "content": "",
+        "image": "/images/products/Hood-Packing-on-Steel-Base.jpg",
+        "gallery": [],
+        "category": "heavy-engineering-packaging",
+        "subCategory": "Engineering Solutions",
+        "features": [
+            "Overhead Loading",
+            "Modular Panels",
+            "Steel/Wood Frame",
+            "Extreme Protection",
+            "Bespoke Engineering"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 78
+    },
+    {
+        "source": "catalog",
+        "slug": "steel-fixture-packing",
+        "title": "Packing On Steel Fixture",
+        "subTitle": "Precision Structural Support",
+        "description": "Precision Structural Support",
+        "content": "",
+        "image": "/images/products/Packing-On-Steel-Fixture.png",
+        "gallery": [],
+        "category": "heavy-engineering-packaging",
+        "subCategory": "Engineering Solutions",
+        "features": [
+            "Custom Fabricated Steel Base",
+            "Precision Load Alignment",
+            "Anti-Vibration Mounting",
+            "Heavy-Duty Structural Members",
+            "Bespoke Fixture Engineering"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 79
+    },
+    {
+        "source": "catalog",
+        "slug": "heavy-engineering-packing",
+        "title": "Heavy Engineering Packing",
+        "subTitle": "Custom Structural Engineering",
+        "description": "Custom Structural Engineering",
+        "content": "",
+        "image": "/images/products/Heavy-Engineering-Packing.jpg",
+        "gallery": [],
+        "category": "heavy-engineering-packaging",
+        "subCategory": "Engineering Solutions",
+        "features": [
+            "Extreme Load Capacity",
+            "Structural Steel Bracing",
+            "Custom Engineered Skids",
+            "Multi-Point Anchoring",
+            "Site Deployment Ready"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 80
+    },
+    {
+        "source": "catalog",
+        "slug": "complete-palletization",
+        "title": "Complete Palletization",
+        "subTitle": "End-to-End Logistics Solution",
+        "description": "End-to-End Logistics Solution",
+        "content": "",
+        "image": "/images/products/Complete-Palletization.webp",
+        "gallery": [],
+        "category": "heavy-engineering-packaging",
+        "subCategory": "Engineering Solutions",
+        "features": [
+            "Automated Strapping Integration",
+            "High-Volume Throughput",
+            "Precision Pallet Alignment",
+            "Secure Load Stabilization",
+            "Custom Logistics Workflow"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 81
+    },
+    {
+        "source": "catalog",
+        "slug": "ms-crate-packing",
+        "title": "MS Crate Packing",
+        "subTitle": "Steel Frame Security",
+        "description": "Steel Frame Security",
+        "content": "",
+        "image": "/images/products/user_ms_frame_packing.jpg",
+        "gallery": [],
+        "category": "heavy-engineering-packaging",
+        "subCategory": "Engineering Solutions",
+        "features": [
+            "Mild Steel Structural Frame",
+            "Custom Welded Grid",
+            "Heavy Load Anchoring",
+            "Multi-Point Lifting",
+            "Long-Distance Transit"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 82
+    },
+    {
+        "source": "catalog",
+        "slug": "multilayer-laminated-vci",
+        "title": "Multilayer Laminated with VCI Packaging + Nylon",
+        "subTitle": "Vacuum Packing",
+        "description": "Vacuum Packing",
+        "content": "",
+        "image": "/images/products/vacuum-4-layer-film.png",
+        "gallery": [],
+        "category": "vacuum-packaging",
+        "subCategory": "Vacuum Systems",
+        "features": [
+            "100% Moisture Removal",
+            "Active VCI barrier",
+            "Heat Seal Integrity",
+            "Transparency for Check",
+            "Zero Oxygen ingress"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 83
+    },
+    {
+        "source": "catalog",
+        "slug": "four-layer-film-vacuum",
+        "title": "4 Layer Film",
+        "subTitle": "Vacuum Packing and Sealing",
+        "description": "Vacuum Packing and Sealing",
+        "content": "",
+        "image": "/images/products/vacuum-4-layer-film.png",
+        "gallery": [],
+        "category": "vacuum-packaging",
+        "subCategory": "Vacuum Systems",
+        "features": [
+            "Nylon Outer Layer",
+            "Aluminum Core",
+            "Max Sealing strength",
+            "Extreme Barrier WVTR",
+            "Medical/Pharma Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 84
+    },
+    {
+        "source": "catalog",
+        "slug": "finest-quality-4n-vacuum",
+        "title": "Finest Quality 4N Norms Vacuum Packing",
+        "subTitle": "Military & Industrial Spec",
+        "description": "Military & Industrial Spec",
+        "content": "",
+        "image": "/images/products/vacuum-rust-prevention.png",
+        "gallery": [],
+        "category": "vacuum-packaging",
+        "subCategory": "Vacuum Systems",
+        "features": [
+            "4-Layer Barrier Foil",
+            "Nitrogen Purging Option",
+            "Zero Leakage Seal",
+            "Long-Term Storage Grade",
+            "Sea-Freight Compliant"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 85
+    },
+    {
+        "source": "catalog",
+        "slug": "odd-shape-vacuum",
+        "title": "Vacuum packing for Odd Shape & Size Components with Sharp Edges",
+        "subTitle": "Vacuum Packing",
+        "description": "Vacuum Packing",
+        "content": "",
+        "image": "/images/products/vacuum-odd-shape.png",
+        "gallery": [],
+        "category": "vacuum-packaging",
+        "subCategory": "Vacuum Systems",
+        "features": [
+            "Puncture Resistant Film",
+            "Custom Molded Contours",
+            "Heavy-Duty Sealant",
+            "Edge Protection Integrated",
+            "Dynamic Shape Adaptability"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 86
+    },
+    {
+        "source": "catalog",
+        "slug": "rust-prevention-vacuum",
+        "title": "Vacuum Packing for Prevention of Rusting Moisture & Product Deterioration",
+        "subTitle": "Vacuum Packing",
+        "description": "Vacuum Packing",
+        "content": "",
+        "image": "/images/products/vacuum-rust-prevention.png",
+        "gallery": [],
+        "category": "vacuum-packaging",
+        "subCategory": "Vacuum Systems",
+        "features": [
+            "Zero Moisture Environment",
+            "Molecular Corrosion Inhibitors",
+            "Hermetic Seal Technology",
+            "UV Protection Barrier",
+            "Multi-Year Storage Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 87
+    },
+    {
+        "source": "catalog",
+        "slug": "pallet-wrapping",
+        "title": "Pallet Wrapping",
+        "subTitle": "Unitization Shield",
+        "description": "Unitization Shield",
+        "content": "",
+        "image": "/images/products/user_stretch_film.jpg",
+        "gallery": [],
+        "category": "stretch-wrapping",
+        "subCategory": "Wrapping Options",
+        "features": [
+            "High Clarity",
+            "Pre-Stretch Ready",
+            "Consistent Tension",
+            "Dust Protection",
+            "Eco-Thin Gauge"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 88
+    },
+    {
+        "source": "catalog",
+        "slug": "rain-protection-wrap",
+        "title": "Rain & Dust Protection Wrapping",
+        "subTitle": "Top-Sheet Integration",
+        "description": "Top-Sheet Integration",
+        "content": "",
+        "image": "/images/products/user_stretch_film.jpg",
+        "gallery": [],
+        "category": "stretch-wrapping",
+        "subCategory": "Wrapping Options",
+        "features": [
+            "UV Stabilized Film",
+            "Watertight layering",
+            "Industrial Strength",
+            "Outdoor Logistics",
+            "Seamless Covering"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 89
+    },
+    {
+        "source": "catalog",
+        "slug": "machine-grade-film",
+        "title": "Machine Grade Stretch",
+        "subTitle": "High-Volume Wrap",
+        "description": "High-Volume Wrap",
+        "content": "",
+        "image": "/images/products/user_stretch_film.jpg",
+        "gallery": [],
+        "category": "stretch-wrapping",
+        "subCategory": "Wrapping Options",
+        "features": [
+            "Cast Co-extruded",
+            "Ultra-High Puncture Resistance",
+            "Consistent Roll Length",
+            "Quiet Unwind",
+            "Max Unitization Force"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 90
+    },
+    {
+        "source": "catalog",
+        "slug": "printed-corrugated",
+        "title": "Printed Corrugated Boxes",
+        "subTitle": "High-Impact Branding",
+        "description": "High-Impact Branding",
+        "content": "",
+        "image": "/images/products/user_printed_corrugated.jpg",
+        "gallery": [],
+        "category": "corrugated-cartons",
+        "subCategory": "Carton Types",
+        "features": [
+            "3/5/7/9 Ply Options",
+            "Flexo/Litho Printing",
+            "Custom Sizing",
+            "Eco-Friendly Recycled",
+            "Stacking Strength"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 91
+    },
+    {
+        "source": "catalog",
+        "slug": "mono-cartons",
+        "title": "Mono Cartons",
+        "subTitle": "Retail Packaging",
+        "description": "Retail Packaging",
+        "content": "",
+        "image": "/images/products/user_mono_carton.webp",
+        "gallery": [],
+        "category": "corrugated-cartons",
+        "subCategory": "Carton Types",
+        "features": [
+            "High-Gloss Finish",
+            "Die-Cut Windows",
+            "Lightweight Board",
+            "Intricate Printing",
+            "FMCG Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 92
+    },
+    {
+        "source": "catalog",
+        "slug": "9ply-heavy-duty",
+        "title": "9-Ply Heavy Duty Box",
+        "subTitle": "Export Grade Carton",
+        "description": "Export Grade Carton",
+        "content": "",
+        "image": "/images/products/user_jumbo_boxes.webp",
+        "gallery": [],
+        "category": "corrugated-cartons",
+        "subCategory": "Carton Types",
+        "features": [
+            "Extreme Crush Resistance",
+            "Wood Box Alternative",
+            "Double Fluting Design",
+            "Large Load Support",
+            "Recyclable Export Choice"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 93
+    },
+    {
+        "source": "catalog",
+        "slug": "corrugated-partitions",
+        "title": "Corrugated Partitions",
+        "subTitle": "Internal Protection",
+        "description": "Internal Protection",
+        "content": "",
+        "image": "/images/products/corrugated-partitions.png",
+        "gallery": [],
+        "category": "corrugated-cartons",
+        "subCategory": "Carton Types",
+        "features": [
+            "Custom Grid Layout",
+            "Anti-Collision Barrier",
+            "Interlocking Design",
+            "Lightweight Separation",
+            "Glassware/Auto Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 94
+    },
+    {
+        "source": "catalog",
+        "slug": "jumbo-boxes",
+        "title": "Jumbo Boxes",
+        "subTitle": "Bulk Cargo Enclosure",
+        "description": "Bulk Cargo Enclosure",
+        "content": "",
+        "image": "/images/products/jumbo-boxes.png",
+        "gallery": [],
+        "category": "corrugated-cartons",
+        "subCategory": "Carton Types",
+        "features": [
+            "Pallet-Size Dimensions",
+            "Triple Wall Strength",
+            "Heavy Duty Strapping",
+            "High Volume Capacity",
+            "Integrated Pallet Base"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 95
+    },
+    {
+        "source": "catalog",
+        "slug": "air-dunnage-bags",
+        "title": "Air Dunnage Bags",
+        "subTitle": "Load Stabilizer",
+        "description": "Load Stabilizer",
+        "content": "",
+        "image": "/images/products/dunnage-air-bags-kraft.png",
+        "gallery": [],
+        "category": "dunnage-bag",
+        "subCategory": "Air Systems",
+        "features": [
+            "Kraft Paper Outer",
+            "Polywoven Options",
+            "Fast-Inflate Valve",
+            "AAR Level 1-5",
+            "Multi-Ton Void Fill"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 96
+    },
+    {
+        "source": "catalog",
+        "slug": "polywoven-dunnage",
+        "title": "Polywoven Dunnage Bag",
+        "subTitle": "Moisture-Proof Support",
+        "description": "Moisture-Proof Support",
+        "content": "",
+        "image": "/images/products/dunnage-polywoven.png",
+        "gallery": [],
+        "category": "dunnage-bag",
+        "subCategory": "Air Systems",
+        "features": [
+            "Extreme Burst Strength",
+            "Reusable Design",
+            "Weather Resistant",
+            "Max Surface Friction",
+            "Intermodal Cargo Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 97
+    },
+    {
+        "source": "catalog",
+        "slug": "reusable-air-bag",
+        "title": "Reusable Air Bag",
+        "subTitle": "Internal Logistics Loop",
+        "description": "Internal Logistics Loop",
+        "content": "",
+        "image": "/images/products/dunnage-reusable.png",
+        "gallery": [],
+        "category": "dunnage-bag",
+        "subCategory": "Air Systems",
+        "features": [
+            "Washable surface",
+            "Integrated Gauge",
+            "Easy Deflation",
+            "Long Lifecycle",
+            "Distribution Center Ready"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 98
+    },
+    {
+        "source": "catalog",
+        "slug": "tool-case",
+        "title": "Tool Case",
+        "subTitle": "Impact Resistant",
+        "description": "Impact Resistant",
+        "content": "",
+        "image": "/images/products/tool-case-impact.png",
+        "gallery": [],
+        "category": "special-cases",
+        "subCategory": "Equipment Protection",
+        "features": [
+            "Hard-Shell Plastic",
+            "Foam Cutouts",
+            "Lockable Latches",
+            "Waterproof Seal",
+            "Field Mobility"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 99
+    },
+    {
+        "source": "catalog",
+        "slug": "energy-case",
+        "title": "Energy Case",
+        "subTitle": "Technical Protection",
+        "description": "Technical Protection",
+        "content": "",
+        "image": "/images/products/energy-case-protection.png",
+        "gallery": [],
+        "category": "special-cases",
+        "subCategory": "Equipment Protection",
+        "features": [
+            "Integrated Ports",
+            "Reinforced Frame",
+            "Custom Padding",
+            "Electronic Shield",
+            "Industrial Grade"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 100
+    },
+    {
+        "source": "catalog",
+        "slug": "flight-case",
+        "title": "Industrial Flight Case",
+        "subTitle": "Global Transit Grade",
+        "description": "Global Transit Grade",
+        "content": "",
+        "image": "/images/products/industrial-flight-case.png",
+        "gallery": [],
+        "category": "special-cases",
+        "subCategory": "Equipment Protection",
+        "features": [
+            "Birch Plywood + ABS",
+            "Aluminum Extrusions",
+            "Ball Corners",
+            "Recessed Latches",
+            "Heavy Casting Wheels"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 101
+    },
+    {
+        "source": "catalog",
+        "slug": "instrument-case",
+        "title": "Waterproof Instrument Case",
+        "subTitle": "Scientific Grade",
+        "description": "Scientific Grade",
+        "content": "",
+        "image": "/images/products/tool-case-impact.png",
+        "gallery": [],
+        "category": "special-cases",
+        "subCategory": "Equipment Protection",
+        "features": [
+            "IP67 Rated Seal",
+            "Pressure Equalizer Valve",
+            "Pick-N-Pluck Foam",
+            "High Impact Resin",
+            "Extreme Temperature Range"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 102
+    },
+    {
+        "source": "catalog",
+        "slug": "nolco-flex",
+        "title": "Nolco-Flex",
+        "subTitle": "Flexible Profile Protection",
+        "description": "Flexible Profile Protection",
+        "content": "",
+        "image": "/images/products/Nolco-Flex.jpeg",
+        "gallery": [],
+        "category": "wood-fibre-packaging",
+        "subCategory": "Fiber Protection",
+        "features": [
+            "Wood-Fiber Core",
+            "Impact Absorption",
+            "Flexible Wrap",
+            "Reusable Loop",
+            "Corner Shielding"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 103
+    },
+    {
+        "source": "catalog",
+        "slug": "tube-packing",
+        "title": "Tube Packing",
+        "subTitle": "Bundle End Protection",
+        "description": "Bundle End Protection",
+        "content": "",
+        "image": "/images/products/Tube-Packing.jpg",
+        "gallery": [],
+        "category": "wood-fibre-packaging",
+        "subCategory": "Fiber Protection",
+        "features": [
+            "Molded Caps",
+            "Impact Buffers",
+            "Moisture Resistant",
+            "Standard Sizing",
+            "Reinforced End-Seals"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 104
+    },
+    {
+        "source": "catalog",
+        "slug": "thermal-palletization",
+        "title": "Thermal Palletization",
+        "subTitle": "Pharma Grade Service",
+        "description": "Pharma Grade Service",
+        "content": "",
+        "image": "/images/products/Thermal-Palletization-cover.jpg",
+        "gallery": [],
+        "category": "services",
+        "subCategory": "Palletization Services",
+        "features": [
+            "Cold Chain Monitoring",
+            "Insulated Pallets",
+            "On-Site Setup",
+            "Audit Ready",
+            "Global Compliance"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 105
+    },
+    {
+        "source": "catalog",
+        "slug": "barrel-palletization",
+        "title": "Barrel / Drum Palletization",
+        "subTitle": "Bulk Liquid Safety",
+        "description": "Bulk Liquid Safety",
+        "content": "",
+        "image": "/images/products/oil-drum-storage-pallets.jpeg",
+        "gallery": [],
+        "category": "services",
+        "subCategory": "Palletization Services",
+        "features": [
+            "CP3 Pallet Usage",
+            "Lashing Securing",
+            "Hazardous Material Grade",
+            "Drum Loading Grid",
+            "Transit Stability"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 106
+    },
+    {
+        "source": "catalog",
+        "slug": "onsite-lashing",
+        "title": "On-Site Container Lashing",
+        "subTitle": "Port/Factory Service",
+        "description": "Port/Factory Service",
+        "content": "",
+        "image": "/images/products/container-lashing.jpg",
+        "gallery": [],
+        "category": "services",
+        "subCategory": "Palletization Services",
+        "features": [
+            "Certified Riggers",
+            "Bureau Veritas Standard",
+            "Dunnage Integration",
+            "Safety Protocol Audit",
+            "Heavy Cargo Mastery"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 107
+    },
+    {
+        "source": "catalog",
+        "slug": "stuffing-service",
+        "title": "Container Stuffing",
+        "subTitle": "Expert Loading",
+        "description": "Expert Loading",
+        "content": "",
+        "image": "/images/products/container-stuffing-service.jpg",
+        "gallery": [],
+        "category": "services",
+        "subCategory": "Palletization Services",
+        "features": [
+            "Space Optimization",
+            "Weight Balance Check",
+            "Moisture Mitigation",
+            "Blocking & Bracing",
+            "Sea-Ready Certification"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 108
+    },
+    {
+        "source": "catalog",
+        "slug": "shrink-wrapping-service",
+        "title": "Shrink Wrapping",
+        "subTitle": "Heavy-Duty Heat Shrink",
+        "description": "Heavy-Duty Heat Shrink",
+        "content": "",
+        "image": "/images/products/user_shrink_packing.png",
+        "gallery": [],
+        "category": "special-services",
+        "subCategory": "Special Operations",
+        "features": [
+            "UV Proof 12mil Film",
+            "Hermetic Protection",
+            "On-Site Deployment",
+            "Oversized Load Grade",
+            "Wind-Resistant Seal"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 109
+    },
+    {
+        "source": "catalog",
+        "slug": "pipe-bundling",
+        "title": "Pipe Bundling",
+        "subTitle": "Bundle Securing",
+        "description": "Bundle Securing",
+        "content": "",
+        "image": "/images/products/user_pipe_bundling.png",
+        "gallery": [],
+        "category": "special-services",
+        "subCategory": "Special Operations",
+        "features": [
+            "Nolco-Soft protection",
+            "Steel Strapping",
+            "Anti-Collision Spacers",
+            "Marine Transit Safe",
+            "Precision Tensioning"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 110
+    },
+    {
+        "source": "catalog",
+        "slug": "dg-packing",
+        "title": "Dangerous Goods Packing",
+        "subTitle": "IMDG Compliant",
+        "description": "IMDG Compliant",
+        "content": "",
+        "image": "/images/products/user_heavy_engineering_packing.jpg",
+        "gallery": [],
+        "category": "special-services",
+        "subCategory": "Special Operations",
+        "features": [
+            "UN Certified Boxes",
+            "Hazmat Labeling",
+            "Special Segregation",
+            "Global IATA Ready",
+            "Chemical Safety Trained"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 111
+    },
+    {
+        "source": "catalog",
+        "slug": "export-packing",
+        "title": "Export Packing",
+        "subTitle": "Global Compliance",
+        "description": "Global Compliance",
+        "content": "",
+        "image": "/images/products/user_export_packing.jpg",
+        "gallery": [],
+        "category": "special-services",
+        "subCategory": "Special Operations",
+        "features": [
+            "ISPM-15 Certified",
+            "Phytosanitary Documentation",
+            "Standardized Labelling",
+            "Sea/Air Freight Ready",
+            "Zero Port Rejection"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 112
+    },
+    {
+        "source": "catalog",
+        "slug": "seaworthy-packing",
+        "title": "Seaworthy Packing",
+        "subTitle": "Ocean Freight Shield",
+        "description": "Ocean Freight Shield",
+        "content": "",
+        "image": "/images/products/user_seaworthy_laminates.jpg",
+        "gallery": [],
+        "category": "special-services",
+        "subCategory": "Special Operations",
+        "features": [
+            "Multi-Layer Barrier",
+            "VCI Rust Protection",
+            "Moisture Desiccants",
+            "Heavy-Duty Securing",
+            "Corrosion Resistant"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 113
+    },
+    {
+        "source": "catalog",
+        "slug": "turnkey-packaging",
+        "title": "Turnkey Packaging Solutions",
+        "subTitle": "End-to-End Management",
+        "description": "End-to-End Management",
+        "content": "",
+        "image": "/images/products/user_heavy_engineering_packing.jpg",
+        "gallery": [],
+        "category": "special-services",
+        "subCategory": "Special Operations",
+        "features": [
+            "Design & Engineering",
+            "On-Site Deployment",
+            "Logistics Coordination",
+            "Cost Optimization",
+            "Quality Assurance"
+        ],
+        "specifications": [],
+        "specTable": [],
+        "seoTitle": "",
+        "h1": "",
+        "active": true,
+        "isFeatured": false,
+        "order": 114
+    }
+]

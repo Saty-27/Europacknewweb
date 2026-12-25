@@ -39,6 +39,22 @@ const ALLOWED_EXT = new Set(Object.values(CATEGORIES).flat());
 
 const HIDDEN = new Set(['.DS_Store', 'Thumbs.db', '.localized']);
 
+/**
+ * Bookkeeping files that are never library content.
+ *
+ * `~$…` is the stub Word, Excel and PowerPoint write beside a document while
+ * it is open: it holds the editor's name, not the document, and is often left
+ * behind when an app crashes. Listing one is misleading, and sending one to
+ * LibreOffice produces "no PDF for this file" because there is nothing in it
+ * to convert — which is exactly the error the production log was repeating.
+ *
+ * One predicate so the index, the folder listing, the delete guards and the
+ * zip importer cannot drift apart on what counts as junk.
+ */
+function isJunkName(name: string): boolean {
+  return HIDDEN.has(name) || name.startsWith('._') || name.startsWith('~$');
+}
+
 export function categoryOf(ext: string): string {
   return EXT_TO_CATEGORY.get(ext.replace('.', '').toLowerCase()) || 'other';
 }
@@ -91,7 +107,7 @@ async function buildIndex(): Promise<IndexEntry[]> {
     }
     for (const d of dirents) {
       const name = d.name;
-      if (HIDDEN.has(name) || name.startsWith('._')) continue;
+      if (isJunkName(name)) continue;
       const full = path.join(dir, name);
       if (d.isDirectory()) {
         await walk(full);
@@ -206,7 +222,7 @@ export const listDirectory = async (req: AuthRequest, res: Response) => {
 
     const entries = fs
       .readdirSync(dir)
-      .filter((n) => !HIDDEN.has(n) && !n.startsWith('._'))
+      .filter((n) => !isJunkName(n))
       .map((name) => {
         const full = path.join(dir, name);
         let st: fs.Stats;
@@ -905,7 +921,7 @@ export const deleteItem = async (req: AuthRequest, res: Response) => {
 
     const isDir = fs.statSync(target).isDirectory();
     if (isDir) {
-      const contents = fs.readdirSync(target).filter((n) => !HIDDEN.has(n));
+      const contents = fs.readdirSync(target).filter((n) => !isJunkName(n));
       if (contents.length > 0 && req.body?.recursive !== true) {
         return res.status(409).json({
           success: false,
@@ -956,7 +972,7 @@ export const deleteMany = async (req: AuthRequest, res: Response) => {
       let bytes = 0;
       if (isDir) {
         if (!recursive) {
-          const contents = fs.readdirSync(target).filter((n) => !HIDDEN.has(n));
+          const contents = fs.readdirSync(target).filter((n) => !isJunkName(n));
           if (contents.length) throw new Error(`Folder has ${contents.length} items; send recursive:true`);
         }
         const rows = await getIndex();
@@ -1167,7 +1183,7 @@ export const importZip = async (req: AuthRequest, res: Response) => {
 
           // Noise that macOS and Windows put in archives.
           const base = path.basename(raw);
-          if (raw.startsWith('__MACOSX/') || base.startsWith('._') || HIDDEN.has(base)) {
+          if (raw.startsWith('__MACOSX/') || isJunkName(base)) {
             return zip.readEntry();
           }
 

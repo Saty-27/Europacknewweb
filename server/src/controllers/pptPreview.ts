@@ -110,6 +110,13 @@ export function previewPlan(relPath: string, size: number): {
   mode: 'native' | 'convert' | 'none';
   reason?: string;
 } {
+  // An Office lock file (~$name.docx) carries no document, so LibreOffice
+  // always fails on it. The library no longer lists them, but a stale link or
+  // an older cached listing could still ask, so refuse here too.
+  if ((relPath.split('/').pop() || '').startsWith('~$')) {
+    return { mode: 'none', reason: 'This is a temporary lock file, not a document.' };
+  }
+
   const ext = (relPath.split('.').pop() || '').toLowerCase();
   if (['pdf', 'jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'bmp', 'avif', 'mp4', 'mov', 'webm', 'm4v', 'mp3', 'wav', 'm4a', 'aac', 'ogg', 'txt', 'csv'].includes(ext)) {
     return { mode: 'native' };

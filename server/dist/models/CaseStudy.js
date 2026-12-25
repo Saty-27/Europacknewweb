@@ -98,7 +98,7 @@ const CaseStudySchema = new mongoose_1.Schema({
 }, {
     timestamps: true
 });
-// Middleware to auto-generate slug is usually handled in controller, 
-// but added index for performance.
-CaseStudySchema.index({ slug: 1 });
+// No explicit slug index here: `unique: true` on the field already creates
+// one. Declaring both made Mongoose warn about a duplicate index on every
+// boot, which filled the production log.
 exports.default = mongoose_1.default.model('CaseStudy', CaseStudySchema);
